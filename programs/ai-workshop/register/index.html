@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Reserve My Seat — Future AI 2-Hour Live Masterclass</title>
+  <meta name="description"
+    content="Reserve your seat for the Future AI 2-Hour Live AI Masterclass. Practical generative AI, autonomous agent workflows, and vibe coding for just PKR 49.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23bcef12'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="/src/styles/variables.css">
+  <link rel="stylesheet" href="/src/styles/reset.css">
+  <link rel="stylesheet" href="/src/styles/register.css">
+</head>
+
+<body class="register-body-bg">
+
+  <!-- Main Centered Container -->
+  <main class="register-main-container">
+
+    <!-- Centered White Registration Card -->
+    <div class="register-card">
+
+      <!-- Card Header: Black Rounded Top Section with FUTURE AI Branding -->
+      <header class="card-header-black">
+        <!-- Upper-Left Back Arrow -->
+        <a href="/" id="header-back-btn" class="card-back-link" title="Return to Homepage"
+          aria-label="Return to Homepage">
+          <i data-lucide="arrow-left"></i>
+        </a>
+
+        <!-- Small Pill Badge: AI WORKSHOP -->
+        <div class="card-header-badge">
+          <span class="badge-dot"></span>
+          <span>AI Workshop</span>
+        </div>
+
+        <!-- Centered FUTURE AI Logo Wordmark -->
+        <div>
+          <a href="/" class="card-header-brand" aria-label="Future AI Home">
+            <div class="brand-badge-icon">&gt;&gt;</div>
+            <div class="brand-title-text">FUTURE<span>.AI</span></div>
+          </a>
+        </div>
+
+        <p class="card-header-subtitle">
+          2-Hour Live AI Masterclass • Saturday, 8:00 PM PKT
+        </p>
+
+        <!-- Progress Step Indicator -->
+        <div class="card-step-indicator" role="progressbar" aria-label="Form completion steps">
+          <div id="pill-step-1" class="step-indicator-pill active" title="Step 1: Your Details"></div>
+          <div id="pill-step-2" class="step-indicator-pill" title="Step 2: Order Summary & Payment"></div>
+        </div>
+
+        <!-- Visually Polished Order Summary Box (Visible on Step 2 Checkout) -->
+        <div id="order-summary-box" class="order-summary-header-box hidden" aria-label="Order Summary">
+          <div class="order-summary-title">Future AI — 2-Hour Live AI Masterclass</div>
+
+          <div class="order-summary-row">
+            <span>Workshop Price:</span>
+            <span>PKR 49</span>
+          </div>
+
+          <!-- Optional Addon Dynamic Row -->
+          <div id="summary-addon-row" class="order-summary-row addon-row">
+            <span>7-Day Foundation + Business Software:</span>
+            <span id="summary-addon-price">+ PKR 4,699</span>
+          </div>
+
+          <div class="order-summary-row subtotal-row">
+            <span>Subtotal:</span>
+            <span id="summary-subtotal-val">PKR 49</span>
+          </div>
+
+          <div class="order-summary-row total-row">
+            <span>Total Payable:</span>
+            <span id="summary-total-val" class="total-amount-val">PKR 49</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Card Body: Crisp White Registration Interface -->
+      <div class="register-card-body">
+
+        <!-- Error Notification Alert Box -->
+        <div id="card-alert-box" class="card-alert-box" role="alert"></div>
+
+        <!-- ==================================================================
+             STEP 1: REGISTRATION DETAILS FORM
+             ================================================================== -->
+        <div id="register-step-1" class="register-form-step">
+
+          <!-- Mini Workshop Order Banner Strip -->
+          <div class="workshop-mini-strip">
+            <div class="mini-strip-left">
+              <span class="mini-strip-title">Workshop Access Pass</span>
+              <span class="mini-strip-meta">Live Session + Recordings + PKR 18,500 Bonus</span>
+            </div>
+            <div class="mini-strip-price-badge">
+              <div class="price-strike">PKR 2,999</div>
+              <div class="price-current">PKR 49</div>
+            </div>
+          </div>
+
+          <form id="workshop-register-form" novalidate>
+            <!-- Field 1: Full Name * -->
+            <div class="form-group">
+              <label for="reg-name" class="form-label">
+                Full Name <span class="required-star">*</span>
+              </label>
+              <div class="input-field-wrap">
+                <input type="text" id="reg-name" name="fullName" class="form-input" placeholder="Enter Full Name"
+                  required autocomplete="name" aria-required="true">
+              </div>
+              <div class="field-error-message">Full Name is required.</div>
+            </div>
+
+            <!-- Field 2: Email Address * -->
+            <div class="form-group">
+              <label for="reg-email" class="form-label">
+                Email Address <span class="required-star">*</span>
+              </label>
+              <div class="input-field-wrap">
+                <input type="email" id="reg-email" name="email" class="form-input" placeholder="Enter Email Address"
+                  required autocomplete="email" aria-required="true">
+              </div>
+              <div class="field-error-message">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Field 3: Mobile Number (WhatsApp) * -->
+            <div class="form-group">
+              <label for="reg-phone" class="form-label">
+                Mobile Number (WhatsApp) <span class="required-star">*</span>
+              </label>
+              <div class="phone-select-group">
+                <div class="country-code-select-wrap">
+                  <select id="reg-country" class="country-select" aria-label="Select Country Code">
+                    <option value="+92" selected>🇵🇰 +92</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+966">🇸🇦 +966</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+1">🇨🇦 +1</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+91">🇮🇳 +91</option>
+                    <option value="+49">🇩🇪 +49</option>
+                    <option value="+974">🇶🇦 +974</option>
+                    <option value="+965">🇰🇼 +965</option>
+                    <option value="+968">🇴🇲 +968</option>
+                    <option value="+973">🇧🇭 +973</option>
+                    <option value="+90">🇹🇷 +90</option>
+                    <option value="+60">🇲🇾 +60</option>
+                    <option value="+65">🇸🇬 +65</option>
+                    <option value="+">🌍 Other</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="select-arrow-icon"></i>
+                </div>
+                <input type="tel" id="reg-phone" name="phone" class="form-input phone-number-input"
+                  placeholder="300 1234567" required autocomplete="tel" aria-required="true">
+              </div>
+              <div class="field-error-message">Please enter a valid mobile number for WhatsApp.</div>
+
+              <!-- WhatsApp Updates Reassurance Note -->
+              <div class="whatsapp-reassurance-box">
+                <div class="check-icon-circle">
+                  <i data-lucide="check"></i>
+                </div>
+                <span>You will receive workshop updates on your WhatsApp.</span>
+              </div>
+            </div>
+
+            <!-- Next Button (Large Full-Width Pill CTA) -->
+            <button type="submit" id="reg-next-btn" class="btn-next-cta" aria-label="Proceed to Next Step">
+              <span class="btn-cta-text">Next &rarr;</span>
+              <div class="btn-spinner" aria-label="Loading"></div>
+            </button>
+
+            <!-- Legal Disclaimers Inside Card -->
+            <div class="card-legal-disclaimer">
+              By proceeding you agree to our
+              <a href="#" data-open-policy="terms">Terms</a>,
+              <a href="#" data-open-policy="privacy">Privacy</a> &amp;
+              <a href="#" data-open-policy="refund">Refund Policy</a>.
+            </div>
+          </form>
+        </div>
+
+        <!-- ==================================================================
+             STEP 2: CHECKOUT & PAYMENT SECTIONS
+             ================================================================== -->
+        <div id="register-step-2" class="register-form-step hidden">
+
+          <!-- Pointing Hands Attention Callout Banner -->
+          <div class="pointing-hands-banner" title="Click to select special upgrade">
+            <span class="pointing-hand-icon" aria-hidden="true">👇</span>
+            <div class="pointing-banner-content">
+              <span class="pointing-pill">HOT UPGRADE</span>
+              <span class="pointing-banner-text">Get <strong>AI Business Software + 7-Day Accelerator</strong> below</span>
+            </div>
+            <span class="pointing-hand-icon" aria-hidden="true">👇</span>
+          </div>
+
+          <!-- 1. Optional Upsell Offer -->
+          <div id="upsell-container" class="upsell-offer-card">
+            <div class="upsell-header-row">
+              <span class="upsell-badge-pill">🔥 VIP All-in-One Upgrade</span>
+              <div class="upsell-pricing-wrap">
+                <span class="upsell-old-price">PKR 25,000</span>
+                <span class="upsell-price-tag">+ PKR 4,699</span>
+              </div>
+            </div>
+
+            <h4 class="upsell-program-title">Future AI — 7-Day AI Accelerator &amp; Business Software Suite</h4>
+            <p class="upsell-program-desc">
+              Accelerate beyond the 2-hour masterclass with a full week of live execution, workflow templates, <strong>PLUS our complete White-Label AI Business Software</strong> to launch and sell AI solutions under your own brand with 100% profit retention.
+            </p>
+
+            <!-- Software Highlight Box -->
+            <div class="software-highlight-card">
+              <div class="software-card-tag">⭐ SPECIAL INCLUDED BONUS</div>
+              <div class="software-card-title">Full White-Label AI Business Software License</div>
+              <p class="software-card-desc">Deploy and rebrand our complete AI software for local or international clients under your own business name. Zero royalty fees — keep 100% client revenue.</p>
+            </div>
+
+            <!-- Sequential Bullets Grid -->
+            <div class="upsell-features-grid">
+              <div class="upsell-feature-item">
+                <span class="seq-badge">01</span>
+                <div class="feature-text"><strong>7-Day Live Accelerator</strong> — Daily guided execution</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">02</span>
+                <div class="feature-text"><strong>Ready AI Business Software</strong> — Pre-built &amp; deployable</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">03</span>
+                <div class="feature-text"><strong>White-Label Reseller Rights</strong> — 100% profit retention</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">04</span>
+                <div class="feature-text"><strong>AI Agents &amp; N8N Workflows</strong> — Automated client systems</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">05</span>
+                <div class="feature-text"><strong>Prompt &amp; Vibe Coding</strong> — Build apps with ChatGPT</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">06</span>
+                <div class="feature-text"><strong>Client Acquisition System</strong> — Pitch decks &amp; outreach kit</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">07</span>
+                <div class="feature-text"><strong>2 Extra Live Masterclasses</strong> — Deep Q&amp;A + recordings</div>
+              </div>
+              <div class="upsell-feature-item">
+                <span class="seq-badge">08</span>
+                <div class="feature-text"><strong>VIP Mentorship &amp; Support</strong> — Private community vault</div>
+              </div>
+            </div>
+
+            <!-- Attractive Checkbox Card -->
+            <div class="upsell-checkbox-card">
+              <label class="upsell-checkbox-label" for="upsell-checkbox">
+                <input type="checkbox" id="upsell-checkbox" name="addFoundationProgram">
+                <div class="checkbox-text-wrap">
+                  <span class="checkbox-main-title">YES! Upgrade My Seat with the Business Software Bundle</span>
+                  <span class="checkbox-sub-desc">Add the 7-Day AI Accelerator + White-Label Software for just <strong>+PKR 4,699</strong> (Save 82% today).</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Customer Information Card -->
+          <div class="customer-info-card">
+            <div class="customer-info-header">
+              <span class="customer-info-title">Registration Details</span>
+              <button type="button" id="btn-change-details" class="btn-change-details"
+                aria-label="Change registration details">
+                Change Details
+              </button>
+            </div>
+            <div class="customer-info-row">
+              <i data-lucide="mail"></i>
+              <span>Email: <strong id="customer-email-display">—</strong></span>
+            </div>
+            <div class="customer-info-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #6b7280; flex-shrink: 0;">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+              <span>WhatsApp: <strong id="customer-phone-display">—</strong></span>
+            </div>
+          </div>
+
+          <!-- 3. Segmented Payment Method Selector -->
+          <div class="payment-selector-tabs" role="tablist" aria-label="Payment Methods">
+            <button type="button" id="tab-bank-transfer" class="payment-tab-btn active" role="tab" aria-selected="true">
+              <i data-lucide="landmark" style="width: 16px; height: 16px;"></i>
+              <span>Bank Transfer</span>
+            </button>
+            <button type="button" id="tab-card-payment" class="payment-tab-btn disabled-tab" role="tab"
+              aria-selected="false">
+              <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i>
+              <span>Pay with Card</span>
+              <span class="payment-tab-badge">Soon</span>
+            </button>
+          </div>
+
+          <!-- Bank Details Box (Shown when Bank Transfer is active) -->
+          <div id="bank-details-panel" class="bank-details-box">
+            <div class="bank-details-header">
+              <div class="bank-name-label">
+                <i data-lucide="shield-check"></i>
+                <span id="bank-name-val">Meezan Bank Limited</span>
+              </div>
+              <div class="bank-payable-amount-pill">
+                Payable: <span id="bank-amount-pill-val">PKR 49</span>
+              </div>
+            </div>
+
+            <div class="bank-info-table">
+              <div class="bank-info-row">
+                <span class="bank-info-key">Account Title:</span>
+                <span id="bank-title-val" class="bank-info-val-wrap">Future AI Labs (Pvt) Ltd</span>
+              </div>
+
+              <div class="bank-info-row">
+                <span class="bank-info-key">Account Number:</span>
+                <div class="bank-info-val-wrap">
+                  <span id="bank-account-val">0214 0108 9765 21</span>
+                  <button type="button" class="btn-copy-account" data-copy-target="bank-account-val"
+                    aria-label="Copy Account Number">
+                    <i data-lucide="copy" style="width: 12px; height: 12px;"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bank-info-row">
+                <span class="bank-info-key">IBAN:</span>
+                <div class="bank-info-val-wrap">
+                  <span id="bank-iban-val">PK78MEZN0002140108976521</span>
+                  <button type="button" class="btn-copy-account" data-copy-target="bank-iban-val"
+                    aria-label="Copy IBAN">
+                    <i data-lucide="copy" style="width: 12px; height: 12px;"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bank-info-row">
+                <span class="bank-info-key">Raast ID:</span>
+                <div class="bank-info-val-wrap">
+                  <span id="bank-raast-val">03088791910</span>
+                  <button type="button" class="btn-copy-account" data-copy-target="bank-raast-val"
+                    aria-label="Copy Raast ID">
+                    <i data-lucide="copy" style="width: 12px; height: 12px;"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bank-transfer-note">
+              <strong>Payment Instructions:</strong> Transfer the exact payable amount (<span
+                id="instruction-amount-val" style="color: #15803d; font-weight: 700;">PKR 49</span>) via your mobile
+              banking app, ATM, or Raast. Take a screenshot of the completed transfer receipt and upload it below.
+            </div>
+          </div>
+
+          <!-- Card Payments Unavailable Notice (Shown when Card tab is clicked) -->
+          <div id="card-unavailable-panel" class="card-unavailable-box">
+            <div class="card-unavailable-title">
+              <i data-lucide="alert-circle" style="width: 18px; height: 18px;"></i>
+              <span>Card Payments Coming Soon</span>
+            </div>
+            <p class="card-unavailable-text">
+              Direct online credit/debit card gateway integration is in sandbox testing. Please use Bank Transfer /
+              Raast above to complete your reservation.
+            </p>
+          </div>
+
+          <!-- 4. Payment Proof Upload Section -->
+          <div class="payment-upload-section">
+            <div class="upload-section-title">
+              <span>Upload Payment Screenshot <span style="color: #ef4444;">*</span></span>
+              <span style="font-size: 0.75rem; color: #6b7280; font-weight: normal;">Required for verification</span>
+            </div>
+
+            <div id="upload-drop-zone" class="upload-drop-zone" tabindex="0" role="button"
+              aria-label="Upload payment screenshot">
+              <div class="upload-icon-circle">
+                <i data-lucide="upload-cloud"></i>
+              </div>
+              <div class="upload-prompt-text">
+                Drag &amp; drop transfer screenshot here, or <span
+                  style="color: #16a34a; text-decoration: underline;">tap to browse</span>
+              </div>
+              <div class="upload-hint-text">
+                Supports JPG, PNG, WEBP (Maximum 5MB)
+              </div>
+              <input type="file" id="payment-proof-input" class="hidden-file-input"
+                accept="image/jpeg,image/png,image/webp" aria-label="Select screenshot file">
+            </div>
+
+            <!-- Upload Preview Box -->
+            <div id="upload-preview-box" class="upload-preview-box">
+              <div class="preview-thumb-wrap">
+                <img id="preview-img-thumb" class="preview-img-thumb" src="" alt="Payment Screenshot Thumbnail">
+                <div class="preview-file-info">
+                  <div id="preview-file-name" class="preview-file-name">screenshot.png</div>
+                  <div id="preview-file-size" class="preview-file-size">1.2 MB</div>
+                </div>
+              </div>
+              <button type="button" id="btn-remove-proof" class="btn-remove-preview"
+                aria-label="Remove uploaded screenshot">
+                Remove ✕
+              </button>
+            </div>
+
+            <div id="upload-error-msg" class="upload-error-text">
+              Please upload your payment screenshot to complete registration.
+            </div>
+          </div>
+
+          <!-- Multi-Stage Upload & AI Verification Processing Box -->
+          <div id="upload-processing-box" class="upload-processing-box hidden" aria-live="polite">
+            <div class="processing-header">
+              <div class="processing-spinner-circle"></div>
+              <div class="processing-stage-info">
+                <span id="processing-stage-title" class="processing-stage-title">Uploading payment receipt...</span>
+                <span id="processing-stage-percent" class="processing-stage-percent">20%</span>
+              </div>
+            </div>
+            <div class="processing-progress-track">
+              <div id="processing-progress-bar" class="processing-progress-bar" style="width: 20%;"></div>
+            </div>
+            <div id="processing-stage-subtext" class="processing-stage-subtext">Securely transmitting screenshot to Future AI verification gateway...</div>
+          </div>
+
+          <!-- 5. Complete Registration CTA Button -->
+          <button type="button" id="btn-complete-registration" class="btn-complete-registration"
+            aria-label="Complete Registration">
+            <span class="btn-cta-text">Complete Registration &rarr;</span>
+            <div class="btn-spinner" aria-label="Loading"></div>
+          </button>
+
+          <div class="card-legal-disclaimer" style="margin-top: 1.25rem;">
+            Verified 256-Bit SSL Transfer • 100% Satisfaction &amp; Money-Back Guarantee
+          </div>
+
+          <!-- Status Lookup Trigger -->
+          <div class="lookup-trigger-wrap">
+            <button type="button" id="btn-open-status-lookup" class="btn-open-status-lookup">
+              <i data-lucide="search"></i>
+              <span>Already registered? Check payment status</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             STEP 4: CONFIRMATION / RESERVED STATE (APPROVED DESIGN PRESERVED)
+             ================================================================== -->
+        <div id="register-step-success" class="register-form-step hidden">
+          <div class="reservation-success-wrap">
+            <div class="success-check-badge">
+              <i data-lucide="check"></i>
+            </div>
+
+            <h2 id="confirmation-main-title" class="success-main-title">
+              Registration Submitted — Payment Verification Pending
+            </h2>
+            <p id="confirmation-main-desc" class="success-main-desc">
+              Your registration details and payment screenshot have been submitted. Our admissions team verifies bank
+              transfers within 1–2 hours. Your reservation hold is active.
+            </p>
+
+            <div class="ref-code-card">
+              <div class="ref-code-label">Reservation Reference ID</div>
+              <div id="success-ref-val" class="ref-code-val">FAI-839201</div>
+            </div>
+
+            <div class="success-next-steps-list">
+              <strong>What Happens Next:</strong>
+              <div>• Private Zoom meeting link will be dispatched to your WhatsApp (<span id="success-phone-val"
+                  style="font-weight: 700;"></span>) 1 hour prior to start.</div>
+              <div style="margin-top: 4px;">• Add the event to your calendar now so you don't miss live Q&A.</div>
+            </div>
+
+            <!-- Approved Action Buttons (Preserved Exactly) -->
+            <div class="success-actions-wrap">
+              <button type="button" id="add-calendar-btn" class="btn-calendar-download">
+                <i data-lucide="calendar-plus" style="width: 18px; height: 18px;"></i>
+                <span>Add to Google / Apple Calendar (.ics)</span>
+              </button>
+
+              <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-join">
+                <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
+                <span>Join VIP WhatsApp Community</span>
+              </a>
+
+              <a href="/" class="btn-home-return">
+                <span>&larr; Return to Future AI Homepage</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Footer (Outside & Below the Card) -->
+    <footer class="page-bottom-branding">
+      Powered by <strong>Future AI</strong>
+    </footer>
+
+  </main>
+
+  <!-- Policy Modals Overlay (Terms, Privacy & Refund Policy) -->
+  <div id="policy-modal" class="policy-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="policy-modal-card">
+      <div class="policy-modal-header">
+        <h3 id="policy-modal-title">Terms &amp; Conditions</h3>
+        <button type="button" class="policy-close-btn policy-close-trigger" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="policy-modal-body" class="policy-modal-body">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="policy-modal-footer">
+        <button type="button" class="btn-close-ack policy-close-trigger">I Understand &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Status Lookup Modal -->
+  <div id="status-lookup-modal" class="status-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="status-modal-card">
+      <div class="status-modal-header">
+        <div class="status-modal-title">
+          <i data-lucide="search" style="width: 18px; height: 18px; color: #B8F010;"></i>
+          Check <span>Registration Status</span>
+        </div>
+        <button type="button" id="btn-close-status-modal" class="status-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="status-modal-body">
+        <label for="status-query-input" class="status-search-label">Enter your Reference ID (e.g. FAI-739201) or Email:</label>
+        <form id="status-lookup-form" class="status-search-form">
+          <input type="text" id="status-query-input" class="status-search-input" placeholder="FAI-123456 or your@email.com" required>
+          <button type="submit" id="btn-submit-status-query" class="status-search-btn">
+            <span>Verify</span>
+            <div id="status-btn-spinner" class="btn-spinner" style="width: 16px; height: 16px;"></div>
+          </button>
+        </form>
+
+        <div id="status-error-alert" class="status-error-alert"></div>
+
+        <div id="status-result-wrap" class="status-result-wrap">
+          <div class="status-badge-row">
+            <span class="ref-code-label" style="margin: 0;">Ref: <strong id="res-ref-id" style="color: #ffffff;">—</strong></span>
+            <span id="res-status-pill" class="status-pill status-pending">Checking</span>
+          </div>
+
+          <div class="status-info-grid">
+            <div class="status-info-item">
+              <span>Attendee Name</span>
+              <strong id="res-name">—</strong>
+            </div>
+            <div class="status-info-item">
+              <span>Workshop Fee</span>
+              <strong id="res-amount">—</strong>
+            </div>
+            <div class="status-info-item" style="grid-column: span 2;">
+              <span>Enrolled Program</span>
+              <strong id="res-program">—</strong>
+            </div>
+          </div>
+
+          <div id="res-notice-box" class="status-notice-box notice-pending">
+            <!-- Dynamic notice based on status -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Support Button (Active on Step 1 & Step 2) -->
+  <a href="https://wa.me/923190715327?text=Hi%20Future%20AI%2C%20I%20need%20help%20with%20my%20workshop%20registration." 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="floating-whatsapp-btn" 
+     aria-label="Chat with Future AI on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="whatsapp-btn-icon">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    </svg>
+    <span>Let's have a chat!</span>
+  </a>
+
+  <!-- Lucide Icons & Registration Form Script -->
+  <script type="module">
+    import {
+      createIcons,
+      ArrowLeft,
+      Check,
+      CheckCircle2,
+      ChevronDown,
+      ShieldCheck,
+      CalendarPlus,
+      MessageCircle,
+      Landmark,
+      CreditCard,
+      Copy,
+      UploadCloud,
+      AlertCircle,
+      Mail,
+      Sparkles,
+      Search
+    } from 'lucide';
+    import { initRegistrationForm } from '/src/scripts/register.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createIcons({
+        icons: {
+          ArrowLeft,
+          Check,
+          CheckCircle2,
+          ChevronDown,
+          ShieldCheck,
+          CalendarPlus,
+          MessageCircle,
+          Landmark,
+          CreditCard,
+          Copy,
+          UploadCloud,
+          AlertCircle,
+          Mail,
+          Sparkles,
+          Search
+        }
+      });
+      initRegistrationForm();
+    });
+  </script>
+</body>
+
+</html>

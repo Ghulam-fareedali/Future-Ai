@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Future AI — Don't Just Learn AI. Build With AI. Grow With Future AI.</title>
+  <meta name="description" content="Learn ChatGPT, AI agents, automation, and practical software skills through guided training. Discover our white-label software opportunity and learn how to offer AI-powered business solutions under your own brand.">
+  <meta name="keywords" content="AI workshop, learn AI, artificial intelligence training, white-label software opportunity, AI agents, vibe coding, prompt engineering, Future AI">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Future AI — Don't Just Learn AI. Build With AI. Grow With Future AI.">
+  <meta property="og:description" content="Learn ChatGPT, AI agents, automation, and practical software skills through guided training. Discover our white-label software opportunity.">
+  <meta property="og:image" content="/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23bcef12'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="/src/styles/variables.css">
+  <link rel="stylesheet" href="/src/styles/reset.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/sections.css">
+</head>
+<body>
+
+  <!-- Dynamic Luminous Canvas Background & Cybernetic Aura — Fixed strictly behind entire page -->
+  <div id="canvas-bg-container" class="canvas-bg-wrap">
+    <canvas id="luminous-canvas"></canvas>
+    <!-- Radial Ambient Lighting Spots (from reference video) -->
+    <div class="ambient-glow-top"></div>
+    <div class="ambient-glow-mid"></div>
+    <div class="ambient-glow-bottom"></div>
+    <!-- High-tech cybernetic grid pattern with radial vignette mask -->
+    <div class="cyber-grid-overlay"></div>
+    <!-- Micro dot matrix texture -->
+    <div class="micro-dot-matrix"></div>
+  </div>
+
+  <!-- Fixed Cybernetic Cockpit HUD (Floating corners, never occupies document flow) -->
+  <div class="cyber-hud-overlay" aria-hidden="true">
+    <!-- Top Left Corner -->
+    <div class="hud-corner-tl">
+      <div class="hud-bracket"></div>
+      <span class="hud-code">FC-SYS//HUD</span>
+      <span class="hud-blink-dot"></span>
+    </div>
+
+    <!-- Top Right Corner -->
+    <div class="hud-corner-tr">
+      <span class="hud-status">ONLINE</span>
+      <div class="hud-bracket-tr"></div>
+    </div>
+
+    <!-- Bottom Left Coordinates -->
+    <div class="hud-corner-bl">
+      <div class="hud-bracket-bl"></div>
+      <span class="hud-coords">37.7749° N, 122.4194° W • GSAP v3.12</span>
+    </div>
+
+    <!-- Bottom Right Scroll Velocity Meter -->
+    <div class="hud-corner-br">
+      <div class="hud-velocity-wrap">
+        <span id="hud-velocity-text" class="hud-velocity-label">STANDBY</span>
+        <div class="hud-velocity-track">
+          <div id="hud-velocity-bar" class="hud-velocity-indicator"></div>
+        </div>
+      </div>
+      <div class="hud-bracket-br"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION (Matching Relay Video Showcase)
+       ========================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo" aria-label="Future AI Home">
+        <div class="brand-icon" style="background: var(--color-primary); color: #000; font-weight: 900; font-family: var(--font-mono); font-size: 14px;">
+          &gt;&gt;
+        </div>
+        <span>FUTURE<span class="text-primary">.AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="#benefits" class="nav-link">Product</a>
+        <a href="#pipeline-scroll-container" class="nav-link">How it works</a>
+        <a href="#software-opportunity" class="nav-link">Software Opportunity</a>
+        <a href="#agenda" class="nav-link">Curriculum</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Systems Normal Status Pill (Matching Video Header) -->
+        <div class="badge badge-subtle nav-status-badge" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); font-family: var(--font-mono); font-size: 11px; padding: 0.3rem 0.75rem;">
+          <span class="badge-live-dot" style="width: 6px; height: 6px; background: #B8F010;"></span>
+          <span style="color: var(--text-secondary);">all systems normal</span>
+        </div>
+
+        <a href="/programs/ai-workshop/register" class="btn btn-primary btn-sm">
+          <span>Reserve Seat — Rs 49</span>
+          <i data-lucide="arrow-right" class="btn-icon"></i>
+        </a>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       SECTION 01 — HERO (CENTERED EDITORIAL WITH AI ECOSYSTEM CANVAS)
+       ========================================================================== -->
+  <section class="section hero-section" id="hero">
+    <div class="container hero-container">
+      
+      <!-- Centered Introductory Content -->
+      <div class="hero-center-content">
+        <!-- Eyebrow Alert Pill -->
+        <div class="hero-badge-wrap">
+          <div class="hero-alert-pill">
+            <span class="hero-alert-icon-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080C06" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </span>
+            <span class="hero-alert-text">DON'T GET LEFT BEHIND IN THE AI ERA</span>
+          </div>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="hero-headline">
+          <span class="hero-headline-line">Go From Beginner to</span>
+          <span class="hero-headline-line hero-headline-pill-row">
+            <span class="hero-pill-highlight">AI Expert</span>
+            <span class="hero-headline-inline-text">in just 2 hours</span>
+          </span>
+        </h1>
+
+        <!-- Supporting Subheading (Exact Reference Match) -->
+        <p class="hero-description hero-impact-subtitle">
+          Get a <span class="hero-lime-text">higher salary</span>, a <span class="hero-lime-text">better job</span> &amp;<br class="desktop-break" />
+          a <span class="hero-lime-text">second income</span> by learning AI.
+        </p>
+
+        <!-- Hero CTA Actions -->
+        <div class="hero-cta-group">
+          <div class="hero-cta-buttons">
+            <a href="/programs/ai-workshop/register" class="btn btn-primary btn-xl hero-main-cta">
+              <span>Reserve My Seat — Only Rs 49</span>
+              <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+
+            <a href="#agenda" class="btn btn-secondary btn-xl hero-secondary-cta">
+              <i data-lucide="compass" class="btn-icon" style="color: var(--color-primary);"></i>
+              <span>Explore What You'll Learn</span>
+            </a>
+          </div>
+
+          <!-- Micro Subtext -->
+          <div class="hero-micro-text">
+            ⚡ Live 2-Hour Interactive Masterclass • Complete Resource Vault Included • 100% Risk-Free Guarantee
+          </div>
+
+          <!-- Participant Trust Indicator -->
+          <div class="participant-proof">
+            <div class="avatar-stack">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
+            </div>
+            <div class="proof-text">
+              <span>Joined by <strong data-counter-target="1033" data-counter-suffix="+">1,033+</strong> students, founders &amp; professionals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preserved Animated AI Ecosystem Visualization Below Introductory Content -->
+      <div class="hero-canvas-wrap">
+        <div class="workflow-canvas-card ecosystem-canvas-card">
+          <!-- Window Header Bar -->
+          <div class="canvas-window-header">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="canvas-window-dots">
+                <span class="window-dot window-dot-red"></span>
+                <span class="window-dot window-dot-yellow"></span>
+                <span class="window-dot window-dot-green"></span>
+              </div>
+              <span style="color: #ffffff; font-weight: 600; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;">FUTURE AI // ECOSYSTEM PIPELINE</span>
+              <span style="color: var(--text-faint); font-size: 11px;">5 stages • live journey</span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="badge badge-live" style="padding: 0.15rem 0.6rem; font-size: 10px;">
+                <span class="badge-live-dot" style="width: 5px; height: 5px; background: #B8F010;"></span>
+                <span>active</span>
+              </div>
+              <span style="color: var(--text-muted); font-size: 11px;">100%</span>
+            </div>
+          </div>
+
+          <!-- Canvas Body: Visual Journey: Student → AI Training → Practical Skills → White-Label Software → Business Opportunities -->
+          <div class="canvas-body-wrap ecosystem-body-wrap">
+            <div class="ecosystem-journey-track">
+              <!-- Stage 1: Student -->
+              <div class="ecosystem-node node-student" data-stage="1">
+                <div class="ecosystem-node-content">
+                  <div class="ecosystem-node-icon"><i data-lucide="user"></i></div>
+                  <div class="ecosystem-node-info">
+                    <div class="node-title">Student &amp; Founder</div>
+                    <div class="node-sub">Beginner to builder • Entry point</div>
+                  </div>
+                </div>
+                <div class="ecosystem-node-badge">01. ENTRY</div>
+              </div>
+
+              <div class="ecosystem-connector-line">
+                <span class="connector-pulse"></span>
+              </div>
+
+              <!-- Stage 2: AI Training -->
+              <div class="ecosystem-node node-training" data-stage="2">
+                <div class="ecosystem-node-content">
+                  <div class="ecosystem-node-icon"><i data-lucide="terminal"></i></div>
+                  <div class="ecosystem-node-info">
+                    <div class="node-title">Guided AI Training</div>
+                    <div class="node-sub">ChatGPT, Claude, Swarms &amp; Prompting</div>
+                  </div>
+                </div>
+                <div class="ecosystem-node-badge">02. LABS</div>
+              </div>
+
+              <div class="ecosystem-connector-line">
+                <span class="connector-pulse"></span>
+              </div>
+
+              <!-- Stage 3: Practical Skills -->
+              <div class="ecosystem-node node-skills" data-stage="3">
+                <div class="ecosystem-node-content">
+                  <div class="ecosystem-node-icon"><i data-lucide="cpu"></i></div>
+                  <div class="ecosystem-node-info">
+                    <div class="node-title">Practical Skills &amp; Workflows</div>
+                    <div class="node-sub">Autonomous N8N &amp; Vibe Coding Apps</div>
+                  </div>
+                </div>
+                <div class="ecosystem-node-badge">03. EXECUTION</div>
+              </div>
+
+              <div class="ecosystem-connector-line">
+                <span class="connector-pulse"></span>
+              </div>
+
+              <!-- Stage 4: White-Label Software -->
+              <div class="ecosystem-node node-software" data-stage="4">
+                <div class="ecosystem-node-content">
+                  <div class="ecosystem-node-icon" style="color: var(--color-primary);"><i data-lucide="layers"></i></div>
+                  <div class="ecosystem-node-info">
+                    <div class="node-title" style="color: var(--color-primary);">White-Label Software Pathway</div>
+                    <div class="node-sub">Rebrandable suite demo for eligible partners</div>
+                  </div>
+                </div>
+                <div class="ecosystem-node-badge highlighted-badge">04. PATHWAY</div>
+              </div>
+
+              <div class="ecosystem-connector-line">
+                <span class="connector-pulse"></span>
+              </div>
+
+              <!-- Stage 5: Business Opportunities -->
+              <div class="ecosystem-node node-business" data-stage="5">
+                <div class="ecosystem-node-content">
+                  <div class="ecosystem-node-icon"><i data-lucide="briefcase"></i></div>
+                  <div class="ecosystem-node-info">
+                    <div class="node-title">Business Opportunities</div>
+                    <div class="node-sub">55/45 Revenue-share model under agreement</div>
+                  </div>
+                </div>
+                <div class="ecosystem-node-badge">05. OUTCOME</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Live Ticker Runs -->
+          <div class="canvas-runs-footer" id="workflow-live-runs">
+            <div style="color: var(--text-faint); margin-bottom: 0.35rem; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;">ecosystem activity log</div>
+            <div class="run-log-row" style="margin-bottom: 0.25rem;">
+              <span style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 4px; height: 4px; border-radius: 50%; background: #4ade80;"></span>
+                <span class="run-time">19:00:12</span>
+                <span class="run-name">student enrolled in 2-hr workshop</span>
+              </span>
+              <span class="run-dur">Rs 49 pass</span>
+            </div>
+            <div class="run-log-row" style="margin-bottom: 0.25rem; opacity: 0.7;">
+              <span style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 4px; height: 4px; border-radius: 50%; background: #4ade80;"></span>
+                <span>19:15:30</span>
+                <span>ai agent workflow built live</span>
+              </span>
+              <span>completed</span>
+            </div>
+            <div class="run-log-row" style="opacity: 0.5;">
+              <span style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 4px; height: 4px; border-radius: 50%; background: #4ade80;"></span>
+                <span>19:45:00</span>
+                <span>white-label software demo unlocked</span>
+              </span>
+              <span>partner pathway</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Integration Chips Strip (Directly from Video Frame 1) -->
+      <div style="margin-top: 4.5rem; text-align: center;">
+        <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-faint);">
+          Connects to 240+ commercial apps, LLMs, and custom client webhooks
+        </span>
+        <div class="integration-apps-strip">
+          <div class="app-chip"><span class="app-chip-icon">SL</span><span>slack</span></div>
+          <div class="app-chip"><span class="app-chip-icon">ST</span><span>stripe</span></div>
+          <div class="app-chip"><span class="app-chip-icon">PG</span><span>postgres</span></div>
+          <div class="app-chip"><span class="app-chip-icon">HS</span><span>hubspot</span></div>
+          <div class="app-chip"><span class="app-chip-icon">NO</span><span>notion</span></div>
+          <div class="app-chip"><span class="app-chip-icon">MK</span><span>make</span></div>
+          <div class="app-chip"><span class="app-chip-icon">AI</span><span>openai</span></div>
+          <div class="app-chip"><span class="app-chip-icon">AT</span><span>airtable</span></div>
+          <div class="app-chip"><span class="app-chip-icon">ZP</span><span>zapier</span></div>
+          <div class="app-chip" style="opacity: 0.6;"><span>+ 230 more</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 02 — EXPLORE THE AI & TECH ECOSYSTEM (PREMIUM MARQUEE)
+       ========================================================================== -->
+  <section class="ecosystem-marquee-section" id="social-proof">
+    <div class="ecosystem-marquee-container">
+      <div class="ecosystem-marquee-card">
+        <div class="ecosystem-marquee-header">
+          <h3 class="ecosystem-marquee-title">
+            EXPLORE THE <span class="text-primary">TECH ECOSYSTEM</span>
+          </h3>
+        </div>
+        <div class="ecosystem-marquee-controls-wrap">
+          <button class="ecosystem-marquee-arrow ecosystem-marquee-prev" id="marquee-prev" aria-label="Previous ecosystem logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          
+          <div class="ecosystem-marquee-viewport">
+            <div class="ecosystem-marquee-track">
+              <!-- Set 1 -->
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">OpenAI</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">n8n</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+  <line x1="12" y1="2" x2="12" y2="22"></line>
+  <line x1="2" y1="12" x2="22" y2="12"></line>
+  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+  <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+</svg>
+                </span>
+                <span class="ecosystem-brand-name">Zapier</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Make</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Notion</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">PostgreSQL</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Slack</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Airtable</span>
+              </div>
+              <!-- Set 2 (Identical for seamless infinite scroll) -->
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">OpenAI</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">n8n</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+  <line x1="12" y1="2" x2="12" y2="22"></line>
+  <line x1="2" y1="12" x2="22" y2="12"></line>
+  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+  <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+</svg>
+                </span>
+                <span class="ecosystem-brand-name">Zapier</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Make</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Notion</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">PostgreSQL</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Slack</span>
+              </div>
+              <div class="ecosystem-brand-item">
+                <span class="ecosystem-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z"/></svg>
+                </span>
+                <span class="ecosystem-brand-name">Airtable</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="ecosystem-marquee-arrow ecosystem-marquee-next" id="marquee-next" aria-label="Next ecosystem logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       GIANT SQUIRCLE APP ICON & OPERATIONAL REALITY THESIS (Matching Video Frames 7-11)
+       ========================================================================== -->
+  <section class="section" style="padding: 2rem 0;">
+    <div class="giant-squircle-wrap">
+      <div class="squircle-ambient-glow"></div>
+      <div class="squircle-doppelrand">
+        <div class="squircle-box">
+          <div class="squircle-emblem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="13 17 18 12 13 7"></polyline>
+              <polyline points="6 17 11 12 6 7"></polyline>
+            </svg>
+          </div>
+          <div class="squircle-guideline"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glue-thesis-box">
+      <div class="glue-thesis-grid">
+        <div>
+          <div class="badge badge-subtle" style="margin-bottom: 1rem; border-color: rgba(188,239,18,0.3); color: var(--color-primary); font-family: var(--font-mono); font-size: 11px;">
+            <span style="width: 6px; height: 6px; background: var(--color-primary); border-radius: 50%; display: inline-block;"></span>
+            <span>operational reality</span>
+          </div>
+          <h2 style="font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -0.025em;">
+            Most of an agency is <br />
+            <span class="text-primary">glue.</span>
+          </h2>
+        </div>
+        <div>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; margin: 0;">
+            Copy this brief into that prompt. Check if the webhook triggered. Ask the client if the output is approved. Future AI teaches you to automate the glue so you can focus strictly on client retainers and strategic decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PINNED GSAP SCROLL PIPELINE (60 FPS Scrubbed Execution Stream)
+       ========================================================================== -->
+  <section id="pipeline-scroll-container" class="pipeline-container">
+    <div id="pipeline-pin-section" class="pipeline-pin-wrap">
+      
+      <!-- Top HUD Header -->
+      <div class="pipeline-hud-header">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <div style="padding: 0.5rem; border-radius: 10px; background: rgba(188, 239, 18, 0.1); border: 1px solid rgba(188, 239, 18, 0.3); color: var(--color-primary);">
+            <i data-lucide="activity" style="width: 18px; height: 18px;"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-primary); font-weight: 700;">
+                GSAP MOTION GRAPHICS ENGINE
+              </span>
+              <span style="font-family: var(--font-mono); font-size: 9px; padding: 0.15rem 0.4rem; border-radius: 4px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: var(--text-faint);">
+                60 FPS SCROLL-SCRUB
+              </span>
+            </div>
+            <h3 style="font-size: 1.35rem; font-weight: 800; margin: 0.2rem 0 0 0; color: #ffffff;">
+              Autonomous Execution Stream
+            </h3>
+          </div>
+        </div>
+
+        <!-- Stepper Indicators -->
+        <div class="pipeline-steppers">
+          <div id="pipeline-step-1" class="pipeline-step-pill active">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary);"></span>
+            <span>01. INGEST</span>
+          </div>
+          <div style="width: 14px; height: 1px; background: rgba(255,255,255,0.15);"></div>
+          <div id="pipeline-step-2" class="pipeline-step-pill">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary);"></span>
+            <span>02. ORCHESTRATE</span>
+          </div>
+          <div style="width: 14px; height: 1px; background: rgba(255,255,255,0.15);"></div>
+          <div id="pipeline-step-3" class="pipeline-step-pill">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary);"></span>
+            <span>03. DELIVER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Central Stage with Vector Rings & Cards -->
+      <div class="pipeline-stage-area">
+        
+        <!-- Cybernetic Vector Background -->
+        <div class="pipeline-vector-bg">
+          <svg viewBox="0 0 800 500" style="width: 100%; max-width: 820px; height: 100%;" fill="none">
+            <g id="pipeline-ring-1">
+              <circle cx="400" cy="250" r="180" stroke="#B8F010" stroke-width="1" stroke-dasharray="6 8" opacity="0.3"></circle>
+              <circle cx="400" cy="250" r="195" stroke="#ffffff" stroke-width="0.5" stroke-dasharray="3 14" opacity="0.15"></circle>
+            </g>
+            <g id="pipeline-ring-2">
+              <circle cx="400" cy="250" r="230" stroke="#B8F010" stroke-width="0.8" stroke-dasharray="12 20" opacity="0.2"></circle>
+              <path d="M 370 20 L 430 20" stroke="#B8F010" stroke-width="2" opacity="0.6"></path>
+              <path d="M 370 480 L 430 480" stroke="#B8F010" stroke-width="2" opacity="0.6"></path>
+            </g>
+            <path 
+              id="pipeline-svg-path"
+              d="M 50 250 H 250 L 350 150 H 450 L 550 350 H 650 L 750 250"
+              stroke="#B8F010" 
+              stroke-width="2.5" 
+              stroke-linecap="round"
+              style="filter: drop-shadow(0 0 10px rgba(184,240,16,0.8));"
+            ></path>
+            <circle cx="50" cy="250" r="6" fill="#B8F010"></circle>
+            <circle cx="250" cy="250" r="5" fill="#B8F010" opacity="0.8"></circle>
+            <circle cx="350" cy="150" r="5" fill="#B8F010" opacity="0.8"></circle>
+            <circle cx="550" cy="350" r="5" fill="#B8F010" opacity="0.8"></circle>
+            <circle cx="750" cy="250" r="6" fill="#B8F010"></circle>
+          </svg>
+          <div id="pipeline-scan-line" class="pipeline-scanner-beam"></div>
+        </div>
+
+        <!-- 3 Transitioning Cards -->
+        <div class="pipeline-cards-stack">
+          
+          <!-- Stage 1 Card: INTAKE STREAM -->
+          <div id="pipeline-card-1" class="pipeline-card border-beam-card">
+            <div class="border-beam"></div>
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="badge badge-tag" style="font-size: 10px; display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <i data-lucide="zap" style="width: 12px; height: 12px;"></i>
+                  STAGE 01 • INTAKE STREAM
+                </span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">
+                  Real-time Webhook Receiver
+                </span>
+              </div>
+              <h3 style="font-size: 1.6rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
+                Multi-Source Business Ingestion
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
+                Every prospect email, CRM lead, invoice PDF, and calendar invite is ingested through unified vector streams without manual data entry.
+              </p>
+            </div>
+
+            <div class="pipeline-metrics-grid">
+              <div class="pipeline-metric-cell">
+                <div id="pipeline-count-1" class="pipeline-metric-val">120</div>
+                <div class="pipeline-metric-lbl">Vectors/Sec</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val" style="color: #ffffff;">0%</div>
+                <div class="pipeline-metric-lbl">Data Loss</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val">Auto-Sync</div>
+                <div class="pipeline-metric-lbl">Status</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2 Card: SWARM SYNTHESIS -->
+          <div id="pipeline-card-2" class="pipeline-card border-beam-card" style="opacity: 0; pointer-events: none;">
+            <div class="border-beam"></div>
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="badge badge-tag" style="font-size: 10px; display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <i data-lucide="cpu" style="width: 12px; height: 12px;"></i>
+                  STAGE 02 • SWARM SYNTHESIS
+                </span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">
+                  Autonomous Agent Grid
+                </span>
+              </div>
+              <h3 style="font-size: 1.6rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
+                Parallel Agent Decision Mesh
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
+                Specialized subagents verify proposal margins, write custom API integrations, validate client contracts, and run quality checks simultaneously.
+              </p>
+            </div>
+
+            <div class="pipeline-metrics-grid">
+              <div class="pipeline-metric-cell">
+                <div id="pipeline-count-2" class="pipeline-metric-val">14ms</div>
+                <div class="pipeline-metric-lbl">Inference Latency</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val" style="color: #ffffff;">12 Nodes</div>
+                <div class="pipeline-metric-lbl">Agent Swarm</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val">Zero Drift</div>
+                <div class="pipeline-metric-lbl">Compliance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 Card: PRODUCTION OUTPUT -->
+          <div id="pipeline-card-3" class="pipeline-card border-beam-card" style="opacity: 0; pointer-events: none;">
+            <div class="border-beam"></div>
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="badge badge-tag" style="font-size: 10px; display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <i data-lucide="check-circle-2" style="width: 12px; height: 12px;"></i>
+                  STAGE 03 • PRODUCTION OUTPUT
+                </span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-primary); font-weight: 600;">
+                  100% Verified
+                </span>
+              </div>
+              <h3 style="font-size: 1.6rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
+                Self-Executing Enterprise Delivery
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
+                Finished systems trigger client notifications, deploy hosted chatbots, dispatch signed contracts, and update dashboards in real time.
+              </p>
+            </div>
+
+            <div class="pipeline-metrics-grid">
+              <div class="pipeline-metric-cell">
+                <div id="pipeline-count-3" class="pipeline-metric-val">99.98%</div>
+                <div class="pipeline-metric-lbl">Accuracy</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val" style="color: #ffffff;">Instant</div>
+                <div class="pipeline-metric-lbl">Client Handoff</div>
+              </div>
+              <div class="pipeline-metric-cell">
+                <div class="pipeline-metric-val">Live</div>
+                <div class="pipeline-metric-lbl">Production State</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Scrubbed Progress Footer -->
+      <div class="pipeline-scrub-footer">
+        <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 6px var(--color-primary);"></span>
+          <span>Scroll to scrub execution pipeline</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="color: var(--text-faint);">PROGRESS:</span>
+          <span id="pipeline-progress-text" style="color: var(--color-primary); font-weight: 700;">0%</span>
+          <div style="width: 100px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 9999px; overflow: hidden;">
+            <div id="pipeline-progress-bar" style="width: 0%; height: 100%; background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary); transition: width 0.05s ease;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 03 — WORKSHOP BENEFITS
+       ========================================================================== -->
+  <section class="section benefits-section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-tag">Actionable Skills</div>
+        <h2 class="section-title">In This 2-Hour Session, <span class="text-primary">You'll Discover How To…</span></h2>
+        <p class="section-subtitle">
+          Real-world, battle-tested methodologies you can put to work the very next morning to 10x your output and multiply your earning potential.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        <!-- Benefit 1 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="clock"></i>
+          </div>
+          <h3 class="benefit-title">Save 2-3 Hours Every Day</h3>
+          <p class="benefit-desc">
+            Stop drowning in manual work. Learn how to draft executive emails, pitch decks, data research briefs, and financial summaries in seconds.
+          </p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="trending-up"></i>
+          </div>
+          <h3 class="benefit-title">Get Ahead At Work</h3>
+          <p class="benefit-desc">
+            Become the indispensable AI super-contributor on your team. Solve high-stakes challenges faster and secure promotions with data-backed confidence.
+          </p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="dollar-sign"></i>
+          </div>
+          <h3 class="benefit-title">Create A 2nd Income</h3>
+          <p class="benefit-desc">
+            Monetize high-demand AI skills. Offer client automations, prompt audits, custom AI workflows, and freelance services paying $50–$150/hr.
+          </p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3 class="benefit-title">Stop Feeling Left Behind</h3>
+          <p class="benefit-desc">
+            Move past basic ChatGPT prompt templates. Understand reasoning models (o1, Claude 3.5 Sonnet, Gemini 1.5 Pro) and how to direct them like an engineer.
+          </p>
+        </div>
+
+        <!-- Benefit 5 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="code-xml"></i>
+          </div>
+          <h3 class="benefit-title">Build Websites & Apps</h3>
+          <p class="benefit-desc">
+            Master "Vibe Coding" — launch functional full-stack web applications, calculators, and micro-SaaS prototypes without writing traditional syntax.
+          </p>
+        </div>
+
+        <!-- Benefit 6 -->
+        <div class="card-dark benefit-card card-spotlight">
+          <div class="benefit-icon-wrapper">
+            <i data-lucide="bot"></i>
+          </div>
+          <h3 class="benefit-title">Deploy AI Agents & Automation</h3>
+          <p class="benefit-desc">
+            Build autonomous AI workflows that browse the web, scrape information, send WhatsApp updates, and execute multi-step business operations hands-free.
+          </p>
+        </div>
+      </div>
+
+          </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 04 — AI & THE FUTURE OF WORK / RISE IN AI-RELATED JOBS
+       ========================================================================== -->
+  <section class="section future-of-work-section" id="future-of-work">
+    <span id="industry" style="position: absolute; top: -80px; visibility: hidden;" aria-hidden="true"></span>
+    <div class="container future-of-work-container">
+      
+      <!-- ====================================================================
+           PART 1: AI & THE FUTURE OF WORK (3 Global Research Cards)
+           ==================================================================== -->
+      <div class="future-work-block">
+        <div class="section-header text-center">
+          <div class="badge badge-tag future-work-pill">
+            <i data-lucide="bar-chart-3" style="width: 14px; height: 14px;"></i>
+            <span>AI &amp; The Future of Work</span>
+          </div>
+          <h2 class="section-title">
+            How <span class="text-primary">AI</span> Is Changing the <span class="text-primary">Job Market</span> — Or Job Losses
+          </h2>
+          <p class="section-subtitle">
+            Leading research organizations are studying how artificial intelligence may reshape industries, transform job responsibilities, and create demand for new skills.
+          </p>
+        </div>
+
+        <!-- 3 Research Organization Cards Grid -->
+        <div class="research-cards-grid">
+          
+          <!-- Card 1: Goldman Sachs -->
+          <div class="research-card">
+            <div class="research-logo-panel">
+              <img src="/images/research-goldman-sachs.png" alt="Goldman Sachs Global Investment Research" class="research-logo-img">
+            </div>
+            <div class="research-body">
+              <div class="research-org-name">Goldman Sachs</div>
+              <div class="research-metric-wrap">
+                <span class="research-metric-val">30 Crore (300M)</span>
+                <span class="research-metric-lbl">Full-Time Jobs Exposed to Automation</span>
+              </div>
+              <p class="research-context">
+                Global investment research projects generative AI could expose roughly 300 million jobs to automation in major economies, while boosting global GDP by 7% over a decade as workers leverage AI assistance.
+              </p>
+            </div>
+            <div class="research-card-footer">
+              <span class="research-year"><i data-lucide="calendar" style="width: 12px; height: 12px;"></i> Published: 2023</span>
+              <a href="https://www.goldmansachs.com/insights/pages/generative-ai-could-raise-global-gdp-by-7-percent.html" target="_blank" rel="noopener noreferrer" class="research-source-link">
+                <span>View Source</span>
+                <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: World Economic Forum -->
+          <div class="research-card">
+            <div class="research-logo-panel">
+              <img src="/images/research-wef.png" alt="World Economic Forum Future of Jobs Report" class="research-logo-img">
+            </div>
+            <div class="research-body">
+              <div class="research-org-name">World Economic Forum</div>
+              <div class="research-metric-wrap">
+                <span class="research-metric-val">83M Displaced vs. 69M Created</span>
+                <span class="research-metric-lbl">Structural Labor Shift Projected by 2027</span>
+              </div>
+              <p class="research-context">
+                The WEF Future of Jobs Report estimates 23% of global jobs will structurally churn, displacing routine administrative roles while generating 69 million newly specialized technology and AI-driven roles.
+              </p>
+            </div>
+            <div class="research-card-footer">
+              <span class="research-year"><i data-lucide="calendar" style="width: 12px; height: 12px;"></i> Published: 2023</span>
+              <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2023/" target="_blank" rel="noopener noreferrer" class="research-source-link">
+                <span>View Source</span>
+                <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: McKinsey & Company -->
+          <div class="research-card">
+            <div class="research-logo-panel">
+              <img src="/images/research-mckinsey.png" alt="McKinsey Global Institute Economic Potential of Generative AI" class="research-logo-img">
+            </div>
+            <div class="research-body">
+              <div class="research-org-name">McKinsey &amp; Company</div>
+              <div class="research-metric-wrap">
+                <span class="research-metric-val">60%–70% of Work Time</span>
+                <span class="research-metric-lbl">Knowledge Activities Potentially Automated</span>
+              </div>
+              <p class="research-context">
+                McKinsey Global Institute finds generative AI can automate work activities absorbing up to 70% of employee hours today, creating $2.6T to $4.4T in annual global productivity for skilled adopters.
+              </p>
+            </div>
+            <div class="research-card-footer">
+              <span class="research-year"><i data-lucide="calendar" style="width: 12px; height: 12px;"></i> Published: 2023</span>
+              <a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener noreferrer" class="research-source-link">
+                <span>View Source</span>
+                <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PART 2: RISE IN AI-RELATED JOBS (3 Media & Industry Articles)
+           ==================================================================== -->
+      <div class="ai-jobs-block">
+        <div class="section-header text-center">
+          <div class="badge badge-tag future-work-pill">
+            <i data-lucide="newspaper" style="width: 14px; height: 14px;"></i>
+            <span>Market Demand &amp; Media Perspectives</span>
+          </div>
+          <h2 class="section-title ai-jobs-main-title">
+            RISE IN <span class="text-primary">AI-RELATED JOBS</span>
+          </h2>
+          <p class="section-subtitle">
+            AI is transforming the skills organizations need. Discover perspectives on emerging opportunities, new roles, and the importance of continuous learning.
+          </p>
+        </div>
+
+        <!-- 3 Media Article Cards -->
+        <div class="news-cards-grid">
+          
+          <!-- Article 1: Forbes -->
+          <div class="article-card">
+            <div class="article-image-wrap">
+              <img src="/images/news-forbes.png" alt="Forbes: AI Will Create Far More Jobs Than It Will Kill" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta-row">
+                <span class="article-source-tag">FORBES</span>
+                <span class="article-date">May 24, 2023</span>
+              </div>
+              <h3 class="article-title">AI Will Create Far More Jobs Than It Will Kill</h3>
+              <p class="article-summary">
+                Historical technological inflection points prove generative AI will ultimately yield more high-value, specialized employment than it eliminates — rewarding professionals who learn to direct AI tools proactively.
+              </p>
+              <div class="article-card-footer">
+                <a href="https://www.forbes.com/sites/eliamdur/2023/05/24/ai-will-create-far-more-jobs-than-it-will-kill/" target="_blank" rel="noopener noreferrer" class="article-read-btn">
+                  <span>Read Article</span>
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article 2: Business Insider -->
+          <div class="article-card">
+            <div class="article-image-wrap">
+              <img src="/images/news-business-insider.png" alt="Business Insider: 'Godfather of AI' warns 2026 will bring a new wave of AI job losses" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta-row">
+                <span class="article-source-tag">BUSINESS INSIDER</span>
+                <span class="article-date">2024</span>
+              </div>
+              <h3 class="article-title">The 'Godfather of AI' warns 2026 will bring a new wave of AI job losses</h3>
+              <p class="article-summary">
+                Turing Award laureate Geoffrey Hinton warns that rapid advancement in reasoning models will accelerate automation in routine knowledge work, making immediate practical AI fluency essential for career resilience.
+              </p>
+              <div class="article-card-footer">
+                <a href="https://www.businessinsider.com/godfather-of-ai-geoffrey-hinton-warns-job-losses-2024" target="_blank" rel="noopener noreferrer" class="article-read-btn">
+                  <span>Read Article</span>
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article 3: CNBC Make It -->
+          <div class="article-card">
+            <div class="article-image-wrap">
+              <img src="/images/news-cnbc-makeit.png" alt="CNBC Make It: 69 millions jobs to emerge in the next five years — and A.I. could play a key role" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta-row">
+                <span class="article-source-tag">CNBC MAKE IT</span>
+                <span class="article-date">May 2, 2023</span>
+              </div>
+              <h3 class="article-title">69 millions jobs to emerge in the next five years — and A.I. could play a key role</h3>
+              <p class="article-summary">
+                A deep dive into World Economic Forum findings showing a historic hiring surge for AI and machine learning specialists, data analysts, and prompt-savvy operators who bridge technical tools with real-world business needs.
+              </p>
+              <div class="article-card-footer">
+                <a href="https://www.cnbc.com/2023/05/02/69-million-jobs-to-emerge-in-the-next-five-years-world-economic-forum.html" target="_blank" rel="noopener noreferrer" class="article-read-btn">
+                  <span>Read Article</span>
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Editorial Citation Note -->
+        <p class="editorial-disclaimer">
+          <i data-lucide="info" style="width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px;"></i>
+          Publication screenshots and publisher names are cited for educational commentary and news reporting reference. They do not imply endorsement of or affiliation with Future AI.
+        </p>
+      </div>
+
+      <!-- ====================================================================
+           PART 3: CENTERED CTA BELOW BOTH SECTIONS
+           ==================================================================== -->
+      <div class="ai-careers-cta-wrap">
+        <div class="ai-careers-cta-card">
+          <div class="ai-careers-cta-badge">
+            <span class="pulse-dot"></span>
+            <span>2-Hour Live Online Workshop</span>
+          </div>
+          <h3 class="ai-careers-cta-title">YOUR FUTURE STARTS WITH AI SKILLS.</h3>
+          <p class="ai-careers-cta-desc">
+            Join our beginner-friendly live masterclass and discover how to use modern AI tools, automation, and AI-assisted software development.
+          </p>
+          <div class="ai-careers-cta-btn-wrap">
+            <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg future-cta-btn">
+              <span>Reserve My Seat — Only Rs 49</span>
+              <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+          </div>
+          <div class="ai-careers-cta-perks">
+            <span class="cta-perk-item"><i data-lucide="check-circle-2"></i> Beginner Friendly (Zero Coding Required)</span>
+            <span class="cta-perk-item"><i data-lucide="check-circle-2"></i> 2-Hour Live Interactive Training</span>
+            <span class="cta-perk-item"><i data-lucide="check-circle-2"></i> Immediate Real-World Application</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHITE-LABEL SOFTWARE SECTION (Learn AI. Get Access to a Software Opportunity.)
+       ========================================================================== -->
+  <section class="section software-opportunity-section" id="software-opportunity">
+    <div class="container">
+      
+      <!-- Section Header -->
+      <div class="section-header">
+        <div class="badge badge-tag" style="background: rgba(188, 239, 18, 0.1); color: var(--color-primary); border-color: rgba(188, 239, 18, 0.3);">
+          <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
+          <span>White-Label Software Opportunity</span>
+        </div>
+        <h2 class="section-title">
+          Learn AI. Get Access to a <span class="text-primary">Software Opportunity.</span>
+        </h2>
+        <p class="section-subtitle">
+          Beyond AI education, Future AI is building a pathway for learners to work with practical white-label business software. Eligible partners can offer the software under their own brand and participate in a revenue-sharing model.
+        </p>
+      </div>
+
+      <!-- 3 Visual Steps: LEARN → GET SOFTWARE ACCESS → OFFER TO CLIENTS -->
+      <div class="software-steps-grid">
+        
+        <!-- Step 1: LEARN -->
+        <div class="software-step-card">
+          <div>
+            <div class="step-card-header">
+              <span class="step-card-badge">PHASE 01</span>
+              <div class="step-card-arrow-icon"><i data-lucide="arrow-right"></i></div>
+            </div>
+            <h3 class="step-card-title">Learn</h3>
+            <div class="step-card-subtitle">Practical AI Training</div>
+            <p class="step-card-desc">
+              Master ChatGPT, prompt engineering, multi-agent swarms, and autonomous workflow architecture in the live 2-hour masterclass.
+            </p>
+          </div>
+          <div class="step-card-features-list">
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Hands-on generative AI &amp; prompt frameworks</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Autonomous agent automation &amp; tool integrations</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Vibe coding prototypes built from plain English</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: GET SOFTWARE ACCESS -->
+        <div class="software-step-card active-step-card">
+          <div>
+            <div class="step-card-header">
+              <span class="step-card-badge">PHASE 02</span>
+              <div class="step-card-arrow-icon"><i data-lucide="arrow-right"></i></div>
+            </div>
+            <h3 class="step-card-title">Get Software Access</h3>
+            <div class="step-card-subtitle">Pathway for Eligible Partners</div>
+            <p class="step-card-desc">
+              Eligible learners who complete the relevant qualification program and execute the partner agreement gain access to demo and deploy our unbranded, battle-tested software.
+            </p>
+          </div>
+          <div class="step-card-features-list">
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Unbranded, production-grade business software suite</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Ready-to-use client demo environments</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Operate cleanly under your own business name</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: OFFER TO CLIENTS -->
+        <div class="software-step-card">
+          <div>
+            <div class="step-card-header">
+              <span class="step-card-badge">PHASE 03</span>
+              <div class="step-card-arrow-icon"><i data-lucide="shield-check"></i></div>
+            </div>
+            <h3 class="step-card-title">Offer to Clients</h3>
+            <div class="step-card-subtitle">Deliver Turnkey AI Solutions</div>
+            <p class="step-card-desc">
+              Deliver AI-driven software solutions to companies under your own agency identity, while the underlying platform manages hosting, maintenance, and updates.
+            </p>
+          </div>
+          <div class="step-card-features-list">
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Direct client billing &amp; independent agency relationships</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Continuous backend infrastructure &amp; model API maintenance</span>
+            </div>
+            <div class="step-feature-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Structured 55/45 revenue-sharing participation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Revenue-Sharing Model Breakdown Card -->
+      <div class="revenue-share-box">
+        <div class="rev-header-wrap">
+          <div class="badge badge-tag" style="background: rgba(255,255,255,0.06); color: #ffffff; border-color: rgba(255,255,255,0.12); margin-bottom: 0.75rem;">
+            PARTNERSHIP ECONOMICS
+          </div>
+          <h3 style="font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; color: #ffffff; margin-bottom: 0.75rem;">
+            Balanced Revenue-Sharing Model
+          </h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+            A sustainable, aligned participation model designed for eligible partners who deliver white-label software solutions to clients.
+          </p>
+        </div>
+
+        <!-- Visual 55% vs 45% Split Cards -->
+        <div class="rev-split-grid">
+          
+          <!-- 55% - Your Share -->
+          <div class="rev-share-card partner-share-card">
+            <div class="rev-percent-num lime-percent">55%</div>
+            <h4 class="rev-share-label">55% — Your Share</h4>
+            <p class="rev-share-desc">
+              Retained by the approved white-label partner on qualifying client software subscriptions and service contracts.
+            </p>
+            <div class="rev-share-points">
+              <div>✔ Retain your independent client relationships</div>
+              <div>✔ Build and scale your own local or international agency brand</div>
+              <div>✔ Directly monetize practical software value delivered to clients</div>
+            </div>
+          </div>
+
+          <!-- 45% - Platform Share -->
+          <div class="rev-share-card">
+            <div class="rev-percent-num" style="color: #ffffff;">45%</div>
+            <h4 class="rev-share-label">45% — Platform Share</h4>
+            <p class="rev-share-desc">
+              Dedicated to high-performance cloud hosting, automated model routing, security compliance, and core platform development.
+            </p>
+            <div class="rev-share-points">
+              <div>✔ High-speed cloud computing &amp; 99.9% uptime maintenance</div>
+              <div>✔ Ongoing software feature updates, security patches &amp; LLM connectivity</div>
+              <div>✔ Centralized backend technical maintenance &amp; platform engineering</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Proportional Visual Bar -->
+        <div class="rev-split-bar-track" aria-hidden="true">
+          <div class="rev-split-fill-partner"></div>
+          <div class="rev-split-fill-platform"></div>
+        </div>
+
+        <!-- Transparent Governance & Legal Disclosure Card -->
+        <div class="rev-compliance-notice">
+          <div class="rev-compliance-title">
+            <i data-lucide="shield-alert"></i>
+            <span>Partnership Terms, Eligibility &amp; Governance Transparency</span>
+          </div>
+          <ul class="rev-compliance-list">
+            <li>
+              <strong>Scope of Split:</strong> These percentages apply exclusively to eligible recurring client software revenue under an executed white-label partnership agreement — they do <em>not</em> apply to the Rs 49 workshop registration fee.
+            </li>
+            <li>
+              <strong>No Guaranteed Earnings:</strong> Revenue sharing represents a commercial participation framework between independent businesses. It is not an offer of employment, investment scheme, passive return, or guaranteed income.
+            </li>
+            <li>
+              <strong>Clear Pre-Launch Agreement:</strong> Before formal onboarding, each eligible partner must review and execute a comprehensive written agreement specifying qualifying revenue definitions, payment gateway fee deductions, refund allocations, applicable tax compliance, hosting cost parameters, and verified payout timelines.
+            </li>
+            <li>
+              <strong>Licensing Boundaries:</strong> Participation does not confer unilateral software ownership, patent rights, or unrestricted resale rights to the underlying proprietary code.
+            </li>
+            <li>
+              <strong>Prerequisite Pathway:</strong> The 2-Hour Live Workshop introduces the software opportunity and demonstrates the toolsuite. Access, onboarding, and licensing are strictly subject to completing the relevant qualification program and formal partner agreement.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Software Section CTA -->
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg">
+            <span>Reserve My Seat — Only Rs 49</span>
+            <i data-lucide="arrow-right" class="btn-icon"></i>
+          </a>
+          <div style="margin-top: 0.75rem; font-size: 0.8125rem; color: var(--text-faint);">
+            See a live demo of the software and discover the partner pathway during the masterclass.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 05 — 2-HOUR WORKSHOP SESSION AGENDA (REDESIGN)
+       ========================================================================== -->
+  <section class="section agenda-section" id="agenda">
+    <div class="agenda-container">
+      
+      <!-- Agenda Header -->
+      <div class="agenda-header-wrap">
+        <div class="agenda-tag-pill">
+          <span class="agenda-tag-dot"></span>
+          <span>WORKSHOP AGENDA</span>
+        </div>
+        <h2 class="agenda-main-title">
+          2-HOUR WORKSHOP<br />
+          <span class="text-primary-lime">SESSION AGENDA</span>
+        </h2>
+      </div>
+
+      <!-- Agenda Accordion Cards Stack -->
+      <div class="agenda-cards-stack">
+        
+        <!-- MODULE 1 -->
+        <div class="agenda-accordion-card agenda-card expanded" data-module="1" id="agenda-card-1">
+          <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="true" aria-controls="agenda-panel-1">
+            <div class="agenda-instructor-thumb">
+              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+            </div>
+            <div class="agenda-card-center">
+              <div class="agenda-badge-row">
+                <span class="agenda-workshop-badge">AI WORKSHOP • MODULE 01</span>
+              </div>
+              <h3 class="agenda-card-title">AI Fundamentals &amp; Prompt Engineering</h3>
+              <p class="agenda-card-desc">
+                Understand how Artificial Intelligence works and learn the essentials of using modern AI tools effectively.
+              </p>
+              <div class="agenda-instructor-info">
+                <span class="instructor-label">Instructor:</span>
+                <span class="instructor-name">FAREED ALI</span>
+              </div>
+            </div>
+            <div class="agenda-card-right">
+              <span class="agenda-time-pill">0:00–0:30</span>
+              <div class="agenda-accordion-toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="agenda-collapse-drawer" id="agenda-panel-1" role="region" aria-labelledby="agenda-card-1">
+            <div class="agenda-collapse-inner">
+              <div class="agenda-expanded-content">
+                <h4 class="agenda-topics-heading">What You'll Learn In This Session:</h4>
+                <ul class="agenda-topics-list">
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>What Artificial Intelligence actually is</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Introduction to ChatGPT and AI assistants</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>AI tools for research and productivity</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Prompt engineering fundamentals</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Practical live prompt demonstration</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 2 -->
+        <div class="agenda-accordion-card agenda-card" data-module="2" id="agenda-card-2">
+          <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-2">
+            <div class="agenda-instructor-thumb">
+              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+            </div>
+            <div class="agenda-card-center">
+              <div class="agenda-badge-row">
+                <span class="agenda-workshop-badge">AI WORKSHOP • MODULE 02</span>
+              </div>
+              <h3 class="agenda-card-title">AI Agents &amp; Automation</h3>
+              <p class="agenda-card-desc">
+                Discover AI agents and see how intelligent automation can simplify real-world business processes.
+              </p>
+              <div class="agenda-instructor-info">
+                <span class="instructor-label">Instructor:</span>
+                <span class="instructor-name">FAREED ALI</span>
+              </div>
+            </div>
+            <div class="agenda-card-right">
+              <span class="agenda-time-pill">0:30–1:00</span>
+              <div class="agenda-accordion-toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="agenda-collapse-drawer" id="agenda-panel-2" role="region" aria-labelledby="agenda-card-2">
+            <div class="agenda-collapse-inner">
+              <div class="agenda-expanded-content">
+                <h4 class="agenda-topics-heading">What You'll Learn In This Session:</h4>
+                <ul class="agenda-topics-list">
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>What AI agents are</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Chatbots vs AI agents</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Introduction to n8n and automation</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Connecting AI to tools and APIs</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Practical workflow demonstration</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 3 -->
+        <div class="agenda-accordion-card agenda-card" data-module="3" id="agenda-card-3">
+          <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-3">
+            <div class="agenda-instructor-thumb">
+              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+            </div>
+            <div class="agenda-card-center">
+              <div class="agenda-badge-row">
+                <span class="agenda-workshop-badge">AI WORKSHOP • MODULE 03</span>
+              </div>
+              <h3 class="agenda-card-title">AI Content Creation</h3>
+              <p class="agenda-card-desc">
+                Explore how modern AI tools support writing, visual creation, content planning, and productivity.
+              </p>
+              <div class="agenda-instructor-info">
+                <span class="instructor-label">Instructor:</span>
+                <span class="instructor-name">FAREED ALI</span>
+              </div>
+            </div>
+            <div class="agenda-card-right">
+              <span class="agenda-time-pill">1:00–1:30</span>
+              <div class="agenda-accordion-toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="agenda-collapse-drawer" id="agenda-panel-3" role="region" aria-labelledby="agenda-card-3">
+            <div class="agenda-collapse-inner">
+              <div class="agenda-expanded-content">
+                <h4 class="agenda-topics-heading">What You'll Learn In This Session:</h4>
+                <ul class="agenda-topics-list">
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>AI writing and prompt workflows</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Social media content creation</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>AI image generation</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>AI video creation overview</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Practical marketing and productivity examples</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4 -->
+        <div class="agenda-accordion-card agenda-card" data-module="4" id="agenda-card-4">
+          <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-4">
+            <div class="agenda-instructor-thumb">
+              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+            </div>
+            <div class="agenda-card-center">
+              <div class="agenda-badge-row">
+                <span class="agenda-workshop-badge">AI WORKSHOP • MODULE 04</span>
+              </div>
+              <h3 class="agenda-card-title">Vibe Coding &amp; Software Creation</h3>
+              <p class="agenda-card-desc">
+                Explore AI-assisted development and see how beginners can start prototyping websites, apps, and software solutions.
+              </p>
+              <div class="agenda-instructor-info">
+                <span class="instructor-label">Instructor:</span>
+                <span class="instructor-name">FAREED ALI</span>
+              </div>
+            </div>
+            <div class="agenda-card-right">
+              <span class="agenda-time-pill">1:30–2:00</span>
+              <div class="agenda-accordion-toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="agenda-collapse-drawer" id="agenda-panel-4" role="region" aria-labelledby="agenda-card-4">
+            <div class="agenda-collapse-inner">
+              <div class="agenda-expanded-content">
+                <h4 class="agenda-topics-heading">What You'll Learn In This Session:</h4>
+                <ul class="agenda-topics-list">
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Introduction to vibe coding</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Using AI coding assistants</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Building a simple website or app prototype</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Understanding basic software workflows</span>
+                  </li>
+                  <li class="agenda-topic-item">
+                    <span class="topic-check-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span>Practical learning roadmap and short Q&amp;A</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Registration CTA after Agenda Cards (Rule 9) -->
+      <div class="agenda-cta-wrapper">
+        <a href="/programs/ai-workshop/register" class="btn btn-primary btn-xl agenda-cta-btn">
+          <span>Reserve My Seat — Only Rs 49</span>
+          <i data-lucide="arrow-right" class="btn-icon"></i>
+        </a>
+        <div class="agenda-cta-subtext">
+          ⚡ 4 Modules • 2 Live Hours • Complete AI Toolkit &amp; Replay Vault Included
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 06 — WORKSHOP FEEDBACK GALLERY (WHATSAPP MASONRY)
+       ========================================================================== -->
+  <section class="section feedback-gallery-section" id="testimonials">
+    <div class="container feedback-gallery-container">
+      <div class="section-header">
+        <div class="badge badge-tag">
+          <span class="badge-live-dot" style="background: var(--color-primary);"></span>
+          <span>Illustrative Mockups</span>
+        </div>
+        <h2 class="section-title">Workshop Feedback — <span class="text-primary">Design Preview</span></h2>
+        <p class="section-subtitle">
+          A preview of how genuine student feedback will be presented after our workshops.
+        </p>
+      </div>
+
+      <!-- Feedback Masonry Gallery (Desktop 2-columns, Mobile 1-column) -->
+      <div class="feedback-masonry-grid" role="region" aria-label="Student Feedback Mockup Gallery">
+        <!-- Column 1 -->
+        <div class="feedback-column">
+          <!-- Item 1 -->
+          <div class="feedback-card" data-index="0" data-caption="Workshop satisfaction &amp; practical teaching feedback sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 1">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/feedback-1.jpg" 
+                alt="Sample WhatsApp chat mockup showing workshop review" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="feedback-card" data-index="1" data-caption="Workflow automation and real use cases feedback sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 2">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/feedback-3.jpg" 
+                alt="Sample WhatsApp chat mockup showing workflow automation feedback" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="feedback-card" data-index="2" data-caption="Hands-on AI introduction and daily life application sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 3">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/feedback-5.jpg" 
+                alt="Sample WhatsApp chat mockup showing AI tools learning review" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="feedback-column">
+          <!-- Item 4 (Ali Raza - Kept) -->
+          <div class="feedback-card" data-index="3" data-caption="Workshop satisfaction &amp; clear concepts — Ali Raza" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Ali Raza">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/feedback-2.jpg" 
+                alt="WhatsApp chat review from Ali Raza for Future AI workshop" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 (Faizan - Set from uploaded images) -->
+          <div class="feedback-card" data-index="4" data-caption="Clear AI guidance &amp; career growth — Faizan" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Faizan">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/faizan.jpg" 
+                alt="WhatsApp chat review from Faizan for Future AI workshop" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 (Rafay - Set from uploaded images) -->
+          <div class="feedback-card" data-index="5" data-caption="Confidence boost, freelancing &amp; business AI solutions — Rafay" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Rafay">
+            <div class="feedback-image-wrapper">
+              <img 
+                src="/images/feedback/rafay.jpg" 
+                alt="WhatsApp chat review from Rafay for Future AI workshop" 
+                class="feedback-image" 
+                loading="lazy"
+              >
+              <div class="feedback-zoom-overlay">
+                <div class="feedback-zoom-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span>Click to Expand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Notice Banner -->
+      <div class="feedback-sample-notice">
+        <span class="badge-live-dot" style="background: var(--color-primary);"></span>
+        <span>Illustrative mockups • Authentic student reviews will be published following verified attendee consent.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 07 — MEET THE INSTRUCTOR
+       ========================================================================== -->
+  <section class="section instructor-section" id="instructor">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-tag">
+          <span class="badge-live-dot" style="background: var(--color-primary);"></span>
+          <span>Meet Your Instructor</span>
+        </div>
+        <h2 class="section-title">Practical Learning From a <span class="text-primary">Proven AI Builder</span></h2>
+        <p class="section-subtitle">
+          Discover how modern AI tools and software automation are built, demonstrated, and scaled in the real world.
+        </p>
+      </div>
+
+      <div class="card-dark instructor-card card-spotlight">
+        <!-- Left Column: Introduction & Details (55% width) -->
+        <div class="instructor-left-col">
+          <div class="instructor-eyebrow-badge">
+            <span class="badge-live-dot"></span>
+            <span>LEAD INSTRUCTOR &amp; FOUNDER</span>
+          </div>
+
+          <h3 class="instructor-main-headline">
+            HELLO, I'M <span class="text-primary">FAREED ALI</span>.<br />
+            I BUILD <span class="text-primary">PRACTICAL AI SOLUTIONS</span>.<br />
+            AND HELP OTHERS LEARN TO BUILD THEM.
+          </h3>
+
+          <div class="instructor-achievement-pill">
+            <i data-lucide="shield-check"></i>
+            <span>BUILDING PRACTICAL AI &amp; BUSINESS AUTOMATION SOLUTIONS</span>
+          </div>
+
+          <div class="instructor-bio-text">
+            <p>I'm passionate about practical AI, intelligent automation, and modern software development.</p>
+            <p>Through Future AI, my goal is to help students, freelancers, professionals, and business owners understand modern AI technologies and apply them to real-world challenges.</p>
+            <p>My teaching approach focuses on practical learning, real demonstrations, and guided exercises rather than theory alone.</p>
+            <p>Students explore AI tools, prompt engineering, AI agents, workflow automation, and AI-assisted software creation.</p>
+          </div>
+
+          <div class="instructor-highlight-box">
+            <i data-lucide="sparkles"></i>
+            <span>Learn the technology. Understand the process. Build practical skills.</span>
+          </div>
+
+          <div class="instructor-cta-desktop">
+            <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg">
+              <span>Reserve My Seat — Only Rs 49</span>
+              <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+            <div class="instructor-cta-note">
+              <span>⚡ Live 2-Hour Interactive Masterclass • Q&amp;A Session Included</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Professional Portrait (45% width) -->
+        <div class="instructor-right-col">
+          <div class="instructor-photo-frame">
+            <img 
+              src="/images/instructor.jpg" 
+              alt="Fareed Ali — Lead AI Instructor at Future AI" 
+              class="instructor-photo-img" 
+              loading="lazy"
+            >
+            <div class="instructor-photo-badge">
+              <span class="badge-live-dot"></span>
+              <span>Fareed Ali • Lead Instructor</span>
+            </div>
+          </div>
+
+          <div class="instructor-cta-mobile">
+            <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg btn-block">
+              <span>Reserve My Seat — Only Rs 49</span>
+              <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+            <div class="instructor-cta-note">
+              <span>⚡ Live 2-Hour Interactive Masterclass • Q&amp;A Session Included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 08 — PRICING AND REGISTRATION
+       ========================================================================== -->
+  <section class="section pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-urgent">Limited-Time Workshop Enrollment</div>
+        <h2 class="section-title">Invest in Your Future — <span class="text-primary">Masterclass Pass Only Rs 49</span></h2>
+        <p class="section-subtitle">
+          Secure full live access to the 2-Hour Intensive Workshop, complete prompt vaults, autonomous agent blueprints, and the white-label software opportunity walk-through.
+        </p>
+      </div>
+
+      <div class="pricing-wrapper" style="max-width: 720px; margin: 0 auto;">
+        <div class="card-dark pricing-card card-spotlight border-beam-card">
+          <!-- Laser Border Beam Effect from Future AI -->
+          <div class="border-beam"></div>
+
+          <!-- Countdown Timer Header -->
+          <div style="text-align: center; margin-bottom: 2rem;">
+            <span style="font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">
+              Special Discount Closes Tonight In:
+            </span>
+            <div class="countdown-box" style="margin-top: 1rem;">
+              <div class="countdown-unit">
+                <span class="countdown-num" data-unit="hours">06</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" data-unit="minutes">28</span>
+                <span class="countdown-label">Mins</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" data-unit="seconds">45</span>
+                <span class="countdown-label">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Row -->
+          <div class="pricing-top">
+            <div>
+              <span class="badge badge-live">Live Interactive Batch</span>
+              <h3 style="font-size: 1.75rem; margin-top: 0.5rem;">2-Hour AI Masterclass Pass</h3>
+              <p style="font-size: 0.95rem; margin-top: 0.25rem;">Complete workshop access + recordings + resource vault + software demo.</p>
+            </div>
+            <div style="text-align: right;">
+              <div class="pricing-price-block">
+                <span class="original-price">Rs 2,999</span>
+                <span class="current-price"><span class="currency">Rs</span>49</span>
+              </div>
+              <span style="font-size: 0.8125rem; color: #4ade80; font-weight: 700;">Save 98% Today</span>
+            </div>
+          </div>
+
+          <!-- Features Checklist -->
+          <div class="pricing-features-grid">
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>2 Hours Live Hands-on Masterclass</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>Lifetime Access to Full Session Recording</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>1,000+ Production AI Prompt Vault (Rs 6,500 value)</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>5x No-Code AI Agent Blueprints (Rs 7,000 value)</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>Vibe Coding Starter Template Pack (Rs 5,000 value)</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>White-Label Software Opportunity Walk-Through &amp; Demo</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>Verified Certificate of Completion</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>Interactive Live Q&amp;A with Lead Instructor</span>
+            </div>
+            <div class="pricing-feature">
+              <i data-lucide="check-circle-2"></i>
+              <span>Exclusive VIP WhatsApp Community Access</span>
+            </div>
+          </div>
+
+          <!-- Register CTA -->
+          <div style="text-align: center;">
+            <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg btn-block">
+              <span>Reserve My Seat Now — Only Rs 49</span>
+              <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+            <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+              <i data-lucide="shield-check" style="color: var(--color-primary); width: 16px; height: 16px;"></i>
+              <span>100% Risk-Free Guarantee • Instant Confirmation via WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 09 — FINAL CALL TO ACTION
+       ========================================================================== -->
+  <section class="final-cta-section" id="final-cta">
+    <div class="container">
+      <div class="final-cta-box">
+        <div class="badge badge-live" style="margin-bottom: 1.5rem;">
+          <span class="badge-live-dot"></span>
+          <span>Final Call for Registration</span>
+        </div>
+
+        <h2 class="final-cta-title">
+          You'll either be using AI, or <span class="text-primary">competing against people who are.</span>
+        </h2>
+
+        <p class="final-cta-desc">
+          The window to gain an outsized unfair advantage in your career is open right now. In just 2 hours, gain the exact frameworks top builders use to automate their work and unlock high-paying opportunities.
+        </p>
+
+        <!-- 3-Step Next Steps Breakdown -->
+        <div class="next-steps-grid">
+          <div class="card-dark step-card">
+            <div class="step-num">STEP 01</div>
+            <h4>30-Second Registration</h4>
+            <p>Enter your details and secure your seat for just PKR 49 before the remaining 10 seats fill up.</p>
+          </div>
+          <div class="card-dark step-card">
+            <div class="step-num">STEP 02</div>
+            <h4>Instant Access Pack</h4>
+            <p>Receive your calendar invite, WhatsApp private community link, and pre-workshop prompt starter kit.</p>
+          </div>
+          <div class="card-dark step-card">
+            <div class="step-num">STEP 03</div>
+            <h4>Join Live & Build</h4>
+            <p>Attend the interactive live masterclass, build real AI workflows, and leave equipped as an AI expert.</p>
+          </div>
+        </div>
+
+        <!-- Dual Bento CTA (Directly Matching Video Frames 19-21) -->
+        <div class="dual-bento-grid" style="margin: 4rem 0 3rem 0; text-align: left;">
+          
+          <!-- Left: Dark Glass Brand & Socials -->
+          <div class="bento-dark-card card-spotlight">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--color-primary); color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                  &gt;&gt;
+                </div>
+                <span style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #ffffff;">
+                  FUTURE<span class="text-primary">.AI</span>
+                </span>
+              </div>
+              <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+                Automation for the work that lives between your tools. Training, guided setup, and systems that scale.
+              </p>
+            </div>
+
+            <div style="margin-top: 2.5rem; pt-4; border-top: 1px solid rgba(255,255,255,0.08);">
+              <div style="font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.75rem;">
+                stay in touch
+              </div>
+              <div style="display: flex; gap: 0.5rem; font-family: var(--font-mono); font-size: 11px;">
+                <span style="padding: 0.35rem 0.65rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">in</span>
+                <span style="padding: 0.35rem 0.65rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">x</span>
+                <span style="padding: 0.35rem 0.65rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">gh</span>
+                <span style="padding: 0.35rem 0.65rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">dc</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Massive Neon Lime Bento Card (Frame 20) -->
+          <div class="bento-lime-card">
+            <div style="position: relative; z-index: 5;">
+              <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; opacity: 0.75;">
+                what now
+              </span>
+              <h3 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900; line-height: 1.1; margin: 0.5rem 0 1rem 0; color: #000000; letter-spacing: -0.025em;">
+                Pick the task you <span style="text-decoration: underline; text-decoration-color: rgba(0,0,0,0.3);">hate most.</span>
+              </h3>
+              <p style="font-size: 1.05rem; line-height: 1.6; color: rgba(0,0,0,0.8); max-width: 520px; font-weight: 500;">
+                Bring one manual task nobody enjoys doing by hand. If Future AI cannot run it autonomously by the end of the 2 hours, we will immediately refund your reservation.
+              </p>
+            </div>
+
+            <!-- Inline Email Signup Box (Frame 20) -->
+            <div style="margin-top: 2rem; position: relative; z-index: 5;">
+              <form action="/programs/ai-workshop/register" method="GET" style="display: flex; gap: 0.5rem; background: #ffffff; padding: 0.4rem; border-radius: var(--radius-full); box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                <input 
+                  type="email" 
+                  placeholder="Work email" 
+                  name="email"
+                  required 
+                  style="flex: 1; padding: 0.75rem 1.25rem; border: none; background: transparent; font-size: 0.95rem; color: #000000; outline: none; font-weight: 500;"
+                >
+                <button type="submit" class="btn" style="background: #000000; color: #ffffff; padding: 0.75rem 1.5rem; border-radius: var(--radius-full); font-weight: 700;">
+                  <span>Reserve Seat</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+          <a href="/programs/ai-workshop/register" class="btn btn-primary btn-lg">
+            <span>Reserve My Seat — Only Rs 49</span>
+            <i data-lucide="arrow-right" class="btn-icon"></i>
+          </a>
+          <span style="font-size: 0.875rem; color: var(--text-faint);">
+            ⚡ Registrations strictly close once the 100-student cap is reached.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 10 — FOOTER
+       ========================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        
+        <!-- Col 1: Brand Info & Horizontal Socials -->
+        <div class="footer-col">
+          <a href="/" class="brand-logo" aria-label="Future AI Home" style="margin-bottom: 1rem; display: inline-flex;">
+            <div class="brand-icon" style="background: var(--color-primary); color: #000; font-weight: 900; font-family: var(--font-mono); font-size: 14px;">
+              &gt;&gt;
+            </div>
+            <span>FUTURE<span class="text-primary">.AI</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            Future AI helps students, freelancers, professionals, and business owners explore practical artificial intelligence, modern automation, and AI-assisted software development through beginner-friendly learning experiences.
+          </p>
+          <div class="footer-social-row">
+            <!-- WhatsApp Support -->
+            <a href="https://wa.me/923190715327" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Chat with Future AI on WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+            </a>
+            <!-- Email Support -->
+            <a href="mailto:fareedalighulam@gmail.com" class="footer-social-btn" aria-label="Email Future AI Support">
+              <i data-lucide="mail"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Program Navigation Links -->
+        <div class="footer-col">
+          <h4>Program</h4>
+          <div class="footer-links">
+            <a href="/#benefits" class="footer-link">Benefits</a>
+            <a href="/#future-of-work" class="footer-link">AI Industry Trends</a>
+            <a href="/#agenda" class="footer-link">Workshop Agenda</a>
+            <a href="/#testimonials" class="footer-link">Workshop Feedback</a>
+            <a href="/#pricing" class="footer-link">Pricing &amp; Registration</a>
+          </div>
+        </div>
+
+        <!-- Col 3: Legal & Policies -->
+        <div class="footer-col">
+          <h4>Legal &amp; Policies</h4>
+          <div class="footer-links">
+            <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+            <a href="/terms-and-conditions" class="footer-link">Terms &amp; Conditions</a>
+            <a href="/refund-policy" class="footer-link">Refund Policy</a>
+            <a href="/earnings-disclaimer" class="footer-link">Earnings Disclaimer</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Direct Support Contact -->
+        <div class="footer-col">
+          <h4>Direct Support</h4>
+          <div class="footer-links">
+            <a href="mailto:fareedalighulam@gmail.com" class="footer-contact-link">
+              <i data-lucide="mail"></i>
+              <span>fareedalighulam@gmail.com</span>
+            </a>
+            <a href="tel:+923190715327" class="footer-contact-link">
+              <i data-lucide="phone"></i>
+              <span>+92 3190715327</span>
+            </a>
+            <a href="https://wa.me/923190715327" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <div class="footer-contact-text">
+              <i data-lucide="map-pin"></i>
+              <span>Lahore, Pakistan</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Future AI. All rights reserved.</span>
+        <span>Democratizing Practical AI Learning &amp; Automation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Support Button -->
+  <a href="https://wa.me/923190715327?text=Hi%20Future%20AI%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20workshop." 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="floating-whatsapp-btn" 
+     aria-label="Chat with Future AI on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="whatsapp-btn-icon">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    </svg>
+    <span>Let's have a chat!</span>
+  </a>
+
+  <!-- ==========================================================================
+       FEEDBACK LIGHTBOX MODAL (ACCESSIBLE IMAGE EXPANSION)
+       ========================================================================== -->
+  <div id="feedback-lightbox" class="feedback-lightbox" role="dialog" aria-modal="true" aria-label="Feedback Image Preview" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close Preview">
+        <i data-lucide="x"></i>
+      </button>
+      <button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightbox-prev-btn" aria-label="Previous Image">
+        <i data-lucide="arrow-left"></i>
+      </button>
+      <div class="lightbox-content">
+        <img src="" alt="" id="lightbox-img" class="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+      </div>
+      <button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightbox-next-btn" aria-label="Next Image">
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VIDEO MODAL DIALOG
+       ========================================================================== -->
+  <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-label="Introductory Video Modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" data-close-modal aria-label="Close Modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000;">
+        <iframe 
+          data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
+          title="Future AI Workshop Overview" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Entry -->
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>
+

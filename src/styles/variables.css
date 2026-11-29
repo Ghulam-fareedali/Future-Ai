@@ -1,0 +1,87 @@
+/* ==========================================================================
+   FUTURE AI — DESIGN TOKENS & REFERENCE COLOR PALETTE
+   Extracted from Aaghaz AI computed CSS tokens & Future AI Design Spec:
+   - Primary Accent: #BEF500 (Vibrant Neon Lime)
+   - Primary Background: #050805 (Obsidian Deep Forest)
+   - Cards: #0D120D / #121A12 (Graphite Emerald)
+   - Borders: #1F291F / #27272A (Subtle Zinc)
+   - Primary Headline: #FFFFFF (Pure White)
+   - Primary Body Text: #E5E7EB (High-Contrast Crisp Light Gray)
+   - Secondary Body Text: #C2C9D0 (High-Contrast Silver)
+   - Muted Labels & Meta: #9CA3AF (Cool Slate)
+   - Button Foreground: #0B0F08 (Deep Contrast Charcoal)
+   - Primary Font Family: 'Plus Jakarta Sans', 'Inter', sans-serif
+   ========================================================================== */
+
+:root {
+  /* Core Colors */
+  --bg-primary: #050805;
+  --bg-secondary: #0A0F0A;
+  --bg-card: #0D120D;
+  --bg-card-hover: #121A12;
+  --bg-elevated: #162016;
+  --bg-accent-subtle: rgba(190, 245, 0, 0.06);
+
+  /* Primary Accent & Hover (Signature Lime) */
+  --color-primary: #BEF500;
+  --color-primary-rgb: 190, 245, 0;
+  --color-primary-hover: #CEF72E;
+  --color-primary-dark: #A5D600;
+  --color-primary-foreground: #0B0F08;
+
+  /* Secondary Accents */
+  --color-accent-blue: #1E5EFF;
+  --color-accent-blue-rgb: 30, 94, 255;
+  --color-accent-orange: #FF7D00;
+  --color-accent-green: #25D366;
+  --color-destructive: #EF4444;
+
+  /* Text & Foreground (WCAG AA High-Contrast System) */
+  --text-primary: #FFFFFF;
+  --text-secondary: #E5E7EB;
+  --text-muted: #C2C9D0;
+  --text-faint: #9CA3AF;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-primary: rgba(190, 245, 0, 0.35);
+  --border-primary-solid: #BEF500;
+
+  /* Typography — Plus Jakarta Sans Modern Bold Geometric System */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing */
+  --container-max: 1200px;
+  --container-narrow: 960px;
+  --container-padding: 1.5rem;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows & Glows */
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 10px 30px -5px rgba(0, 0, 0, 0.8);
+  --glow-primary: 0 0 25px -4px rgba(190, 245, 0, 0.45);
+  --glow-primary-lg: 0 0 45px -2px rgba(190, 245, 0, 0.65);
+  --glow-primary-subtle: 0 0 20px -5px rgba(190, 245, 0, 0.2);
+  --glow-lime-sm: 0 0 15px rgba(190, 245, 0, 0.2);
+  --glow-lime-md: 0 0 30px rgba(190, 245, 0, 0.25);
+  --glow-lime-lg: 0 0 50px rgba(190, 245, 0, 0.3);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
