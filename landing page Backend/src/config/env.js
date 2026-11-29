@@ -26,7 +26,7 @@ export const ENV = {
   WORKSHOP_BASE_PRICE: parseInt(process.env.WORKSHOP_BASE_PRICE, 10) || 49,
   WORKSHOP_UPSELL_PRICE: parseInt(process.env.WORKSHOP_UPSELL_PRICE, 10) || 4699,
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
-  GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+  GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
   BANK_NAME: process.env.BANK_NAME || 'Meezan Bank Limited',
   BANK_ACCOUNT_TITLE: process.env.BANK_ACCOUNT_TITLE || 'Future AI Labs (Pvt) Ltd',
   BANK_ACCOUNT_NUMBER: process.env.BANK_ACCOUNT_NUMBER || '0214 0108 9765 21',
