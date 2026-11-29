@@ -69,6 +69,9 @@ function corsHeaders(request) {
 function jsonResponse(data, status = 200, request = null) {
   const headers = {
     'Content-Type': 'application/json',
+    'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    'Pragma': 'no-cache',
+    'Expires': '0',
     ...(request ? corsHeaders(request) : {})
   };
   return new Response(JSON.stringify(data), { status, headers });
@@ -834,7 +837,33 @@ export default {
         return Response.redirect(`${url.origin}/admin/`, 301);
       }
 
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      
+      // If asset was found, apply production-grade edge caching policy
+      if (assetRes.status >= 200 && assetRes.status < 300) {
+        const newHeaders = new Headers(assetRes.headers);
+        
+        // 1. Versioned/fingerprinted CSS and JS bundles in /assets/
+        if (pathname.startsWith('/assets/')) {
+          newHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
+        } 
+        // 2. Static images & WebP graphics in /images/
+        else if (pathname.startsWith('/images/')) {
+          newHeaders.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+        } 
+        // 3. HTML pages (Root, register, legal pages, admin)
+        else if (pathname.endsWith('.html') || !pathname.includes('.')) {
+          newHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate');
+        }
+
+        return new Response(assetRes.body, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers: newHeaders
+        });
+      }
+
+      return assetRes;
     }
 
     // Fallback if env.ASSETS is undefined during test/preview

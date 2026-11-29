@@ -46,9 +46,10 @@ export function initLuminousBackground() {
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Floating luminous micro-particles (stardust & embers)
-  const particleCount = prefersReducedMotion ? 25 : 85;
-  const particles = [];
+    // Floating luminous micro-particles (stardust & embers)
+    const isMobile = width < 768;
+    const particleCount = prefersReducedMotion ? 15 : (isMobile ? 35 : 85);
+    const particles = [];
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
@@ -134,12 +135,12 @@ export function initLuminousBackground() {
       ctx.arc(apexX, apexY, 240, 0, Math.PI * 2);
       ctx.fill();
 
-      // 26 Bundled Laser / Fiber-Optic Plasma Strands
-      const strandCount = 26;
+      // Bundled Laser / Fiber-Optic Plasma Strands (Adaptive on mobile)
+      const strandCount = width < 768 ? 10 : 26;
       for (let i = 0; i < strandCount; i++) {
         const offsetRatio = (i - strandCount / 2) / (strandCount / 2); // -1 to 1
-        const offsetY = offsetRatio * 50;
-        const offsetX = offsetRatio * 32;
+        const offsetY = offsetRatio * (width < 768 ? 30 : 50);
+        const offsetX = offsetRatio * (width < 768 ? 20 : 32);
 
         ctx.beginPath();
 
@@ -152,9 +153,9 @@ export function initLuminousBackground() {
             : 'rgba(50, 180, 20, 0.42)';
 
         ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = isCore ? 3.2 : isMid ? 2.0 : 1.4;
+        ctx.lineWidth = isCore ? 3.0 : isMid ? 1.8 : 1.2;
         ctx.shadowColor = '#B8F010';
-        ctx.shadowBlur = isCore ? 36 : 20;
+        ctx.shadowBlur = width < 768 ? (isCore ? 14 : 8) : (isCore ? 36 : 20);
 
         // Hairpin trajectory from top right, looping around apex, sweeping under right card
         const startX = width * 1.15 + offsetX;
@@ -266,10 +267,35 @@ export function initLuminousBackground() {
       ctx.restore();
     });
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && isRunning) {
       animationFrameId = requestAnimationFrame(render);
     }
   }
+
+  let isRunning = true;
+
+  const startLoop = () => {
+    if (!isRunning && !prefersReducedMotion) {
+      isRunning = true;
+      animationFrameId = requestAnimationFrame(render);
+    }
+  };
+
+  const stopLoop = () => {
+    isRunning = false;
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  });
 
   render();
 }

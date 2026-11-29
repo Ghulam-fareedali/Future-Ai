@@ -17,10 +17,14 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23bcef12'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono (Non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap">
+  </noscript>
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/src/styles/variables.css">
@@ -94,6 +98,10 @@
         <a href="#software-opportunity" class="nav-link">Software Opportunity</a>
         <a href="#agenda" class="nav-link">Curriculum</a>
         <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="/programs/ai-workshop/register" class="btn btn-primary btn-sm mobile-drawer-cta">
+          <span>Reserve Seat — Rs 49</span>
+          <i data-lucide="arrow-right" class="btn-icon"></i>
+        </a>
       </nav>
 
       <div class="nav-actions">
@@ -103,12 +111,13 @@
           <span style="color: var(--text-secondary);">all systems normal</span>
         </div>
 
-        <a href="/programs/ai-workshop/register" class="btn btn-primary btn-sm">
+        <a href="/programs/ai-workshop/register" class="btn btn-primary btn-sm nav-desktop-cta">
           <span>Reserve Seat — Rs 49</span>
           <i data-lucide="arrow-right" class="btn-icon"></i>
         </a>
-        <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <i data-lucide="menu"></i>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <i data-lucide="menu" class="menu-open-icon"></i>
+          <i data-lucide="x" class="menu-close-icon" style="display: none;"></i>
         </button>
       </div>
     </div>
@@ -173,10 +182,10 @@
           <!-- Participant Trust Indicator -->
           <div class="participant-proof">
             <div class="avatar-stack">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80" alt="Learner" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="Learner" width="32" height="32" loading="lazy" decoding="async">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Learner" width="32" height="32" loading="lazy" decoding="async">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&auto=format&fit=crop&q=80" alt="Learner" width="32" height="32" loading="lazy" decoding="async">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80" alt="Learner" width="32" height="32" loading="lazy" decoding="async">
             </div>
             <div class="proof-text">
               <span>Joined by <strong data-counter-target="1033" data-counter-suffix="+">1,033+</strong> students, founders &amp; professionals</span>
@@ -851,7 +860,7 @@
           <!-- Card 1: Goldman Sachs -->
           <div class="research-card">
             <div class="research-logo-panel">
-              <img src="/images/research-goldman-sachs.png" alt="Goldman Sachs Global Investment Research" class="research-logo-img">
+              <img src="/images/research-goldman-sachs.webp" alt="Goldman Sachs Global Investment Research" class="research-logo-img" width="180" height="50" loading="lazy" decoding="async">
             </div>
             <div class="research-body">
               <div class="research-org-name">Goldman Sachs</div>
@@ -875,7 +884,7 @@
           <!-- Card 2: World Economic Forum -->
           <div class="research-card">
             <div class="research-logo-panel">
-              <img src="/images/research-wef.png" alt="World Economic Forum Future of Jobs Report" class="research-logo-img">
+              <img src="/images/research-wef.webp" alt="World Economic Forum Future of Jobs Report" class="research-logo-img" width="180" height="50" loading="lazy" decoding="async">
             </div>
             <div class="research-body">
               <div class="research-org-name">World Economic Forum</div>
@@ -899,7 +908,7 @@
           <!-- Card 3: McKinsey & Company -->
           <div class="research-card">
             <div class="research-logo-panel">
-              <img src="/images/research-mckinsey.png" alt="McKinsey Global Institute Economic Potential of Generative AI" class="research-logo-img">
+              <img src="/images/research-mckinsey.webp" alt="McKinsey Global Institute Economic Potential of Generative AI" class="research-logo-img" width="180" height="50" loading="lazy" decoding="async">
             </div>
             <div class="research-body">
               <div class="research-org-name">McKinsey &amp; Company</div>
@@ -946,7 +955,7 @@
           <!-- Article 1: Forbes -->
           <div class="article-card">
             <div class="article-image-wrap">
-              <img src="/images/news-forbes.png" alt="Forbes: AI Will Create Far More Jobs Than It Will Kill" class="article-img">
+              <img src="/images/news-forbes.webp" alt="Forbes: AI Will Create Far More Jobs Than It Will Kill" class="article-img" width="360" height="200" loading="lazy" decoding="async">
             </div>
             <div class="article-content">
               <div class="article-meta-row">
@@ -969,7 +978,7 @@
           <!-- Article 2: Business Insider -->
           <div class="article-card">
             <div class="article-image-wrap">
-              <img src="/images/news-business-insider.png" alt="Business Insider: 'Godfather of AI' warns 2026 will bring a new wave of AI job losses" class="article-img">
+              <img src="/images/news-business-insider.webp" alt="Business Insider: 'Godfather of AI' warns 2026 will bring a new wave of AI job losses" class="article-img" width="360" height="200" loading="lazy" decoding="async">
             </div>
             <div class="article-content">
               <div class="article-meta-row">
@@ -992,7 +1001,7 @@
           <!-- Article 3: CNBC Make It -->
           <div class="article-card">
             <div class="article-image-wrap">
-              <img src="/images/news-cnbc-makeit.png" alt="CNBC Make It: 69 millions jobs to emerge in the next five years — and A.I. could play a key role" class="article-img">
+              <img src="/images/news-cnbc-makeit.webp" alt="CNBC Make It: 69 millions jobs to emerge in the next five years — and A.I. could play a key role" class="article-img" width="360" height="200" loading="lazy" decoding="async">
             </div>
             <div class="article-content">
               <div class="article-meta-row">
@@ -1282,7 +1291,7 @@
         <div class="agenda-accordion-card agenda-card expanded" data-module="1" id="agenda-card-1">
           <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="true" aria-controls="agenda-panel-1">
             <div class="agenda-instructor-thumb">
-              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+              <img src="/images/fareed-ali-instructor.webp" alt="Fareed Ali - Future AI Instructor" width="48" height="48" loading="lazy" decoding="async" />
             </div>
             <div class="agenda-card-center">
               <div class="agenda-badge-row">
@@ -1351,7 +1360,7 @@
         <div class="agenda-accordion-card agenda-card" data-module="2" id="agenda-card-2">
           <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-2">
             <div class="agenda-instructor-thumb">
-              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+              <img src="/images/fareed-ali-instructor.webp" alt="Fareed Ali - Future AI Instructor" width="48" height="48" loading="lazy" decoding="async" />
             </div>
             <div class="agenda-card-center">
               <div class="agenda-badge-row">
@@ -1420,7 +1429,7 @@
         <div class="agenda-accordion-card agenda-card" data-module="3" id="agenda-card-3">
           <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-3">
             <div class="agenda-instructor-thumb">
-              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+              <img src="/images/fareed-ali-instructor.webp" alt="Fareed Ali - Future AI Instructor" width="48" height="48" loading="lazy" decoding="async" />
             </div>
             <div class="agenda-card-center">
               <div class="agenda-badge-row">
@@ -1489,7 +1498,7 @@
         <div class="agenda-accordion-card agenda-card" data-module="4" id="agenda-card-4">
           <div class="agenda-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="agenda-panel-4">
             <div class="agenda-instructor-thumb">
-              <img src="/images/fareed-ali-instructor.jpg" alt="Fareed Ali - Future AI Instructor" />
+              <img src="/images/fareed-ali-instructor.webp" alt="Fareed Ali - Future AI Instructor" width="48" height="48" loading="lazy" decoding="async" />
             </div>
             <div class="agenda-card-center">
               <div class="agenda-badge-row">
@@ -1594,10 +1603,13 @@
           <div class="feedback-card" data-index="0" data-caption="Workshop satisfaction &amp; practical teaching feedback sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 1">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/feedback-1.jpg" 
+                src="/images/feedback/feedback-1.webp" 
                 alt="Sample WhatsApp chat mockup showing workshop review" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1612,10 +1624,13 @@
           <div class="feedback-card" data-index="1" data-caption="Workflow automation and real use cases feedback sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 2">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/feedback-3.jpg" 
+                src="/images/feedback/feedback-3.webp" 
                 alt="Sample WhatsApp chat mockup showing workflow automation feedback" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1630,10 +1645,13 @@
           <div class="feedback-card" data-index="2" data-caption="Hands-on AI introduction and daily life application sample" tabindex="0" role="button" aria-label="Click to enlarge sample feedback mockup 3">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/feedback-5.jpg" 
+                src="/images/feedback/feedback-5.webp" 
                 alt="Sample WhatsApp chat mockup showing AI tools learning review" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1651,10 +1669,13 @@
           <div class="feedback-card" data-index="3" data-caption="Workshop satisfaction &amp; clear concepts — Ali Raza" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Ali Raza">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/feedback-2.jpg" 
+                src="/images/feedback/feedback-2.webp" 
                 alt="WhatsApp chat review from Ali Raza for Future AI workshop" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1669,10 +1690,13 @@
           <div class="feedback-card" data-index="4" data-caption="Clear AI guidance &amp; career growth — Faizan" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Faizan">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/faizan.jpg" 
+                src="/images/feedback/faizan.webp" 
                 alt="WhatsApp chat review from Faizan for Future AI workshop" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1687,10 +1711,13 @@
           <div class="feedback-card" data-index="5" data-caption="Confidence boost, freelancing &amp; business AI solutions — Rafay" tabindex="0" role="button" aria-label="Click to enlarge feedback mockup from Rafay">
             <div class="feedback-image-wrapper">
               <img 
-                src="/images/feedback/rafay.jpg" 
+                src="/images/feedback/rafay.webp" 
                 alt="WhatsApp chat review from Rafay for Future AI workshop" 
                 class="feedback-image" 
+                width="340"
+                height="560"
                 loading="lazy"
+                decoding="async"
               >
               <div class="feedback-zoom-overlay">
                 <div class="feedback-zoom-badge">
@@ -1773,10 +1800,13 @@
         <div class="instructor-right-col">
           <div class="instructor-photo-frame">
             <img 
-              src="/images/instructor.jpg" 
+              src="/images/instructor.webp" 
               alt="Fareed Ali — Lead AI Instructor at Future AI" 
               class="instructor-photo-img" 
+              width="420"
+              height="420"
               loading="lazy"
+              decoding="async"
             >
             <div class="instructor-photo-badge">
               <span class="badge-live-dot"></span>
@@ -2001,15 +2031,16 @@
 
             <!-- Inline Email Signup Box (Frame 20) -->
             <div style="margin-top: 2rem; position: relative; z-index: 5;">
-              <form action="/programs/ai-workshop/register" method="GET" style="display: flex; gap: 0.5rem; background: #ffffff; padding: 0.4rem; border-radius: var(--radius-full); box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+              <form action="/programs/ai-workshop/register" method="GET" class="what-now-form">
                 <input 
                   type="email" 
                   placeholder="Work email" 
                   name="email"
                   required 
-                  style="flex: 1; padding: 0.75rem 1.25rem; border: none; background: transparent; font-size: 0.95rem; color: #000000; outline: none; font-weight: 500;"
+                  class="what-now-input"
+                  aria-label="Work email address"
                 >
-                <button type="submit" class="btn" style="background: #000000; color: #ffffff; padding: 0.75rem 1.5rem; border-radius: var(--radius-full); font-weight: 700;">
+                <button type="submit" class="btn what-now-submit-btn">
                   <span>Reserve Seat</span>
                 </button>
               </form>
@@ -2129,7 +2160,7 @@
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="whatsapp-btn-icon">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
     </svg>
-    <span>Let's have a chat!</span>
+    <span class="whatsapp-btn-text">Let's have a chat!</span>
   </a>
 
   <!-- ==========================================================================
