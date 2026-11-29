@@ -1,9 +1,13 @@
-# Cloudflare Pages / Workers Configuration for Future AI
+#:schema node_modules/wrangler/config-schema.json
 name = "future-ai"
+main = "worker/index.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 
-pages_build_output_dir = "dist"
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
 
 [vars]
 ENVIRONMENT = "production"
@@ -14,3 +18,5 @@ BANK_ACCOUNT_TITLE = "Future AI Labs (Pvt) Ltd"
 BANK_ACCOUNT_NUMBER = "0214 0108 9765 21"
 BANK_IBAN = "PK78MEZN0002140108976521"
 BANK_RAAST_ID = "03088791910"
+DEFAULT_ADMIN_EMAIL = "admin@futureai.education"
+TOTAL_SEATS = "100"

@@ -53,5 +53,8 @@ verify_*.js
 video_frames/
 video7_frames/
 tools_analysis/
+.wrangler/
+.wrangler-dry-run/
+
 
 

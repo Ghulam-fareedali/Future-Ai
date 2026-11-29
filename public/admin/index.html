@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future AI — Admin Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23bcef12'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       LOGIN MODAL OVERLAY (Shown if no valid token in localStorage)
+       ========================================================================= -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-badge-icon">&gt;&gt;</div>
+        <h2>FUTURE<span class="text-lime">.AI</span></h2>
+        <p>Admin Command Center</p>
+      </div>
+
+      <form id="login-form">
+        <div id="login-error-msg" class="login-error hidden"></div>
+
+        <div class="form-group">
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" placeholder="admin@futureai.education" required autofocus value="admin@futureai.education">
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" placeholder="••••••••" required value="FutureAI@2026!">
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">
+          <span>Authorize Access</span>
+          <span class="arrow-icon">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       AUTHENTICATED DASHBOARD APPLICATION
+       ========================================================================= -->
+  <div id="dashboard-app" class="dashboard-layout hidden">
+    
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="brand-pill">
+          <div class="brand-badge-icon">&gt;&gt;</div>
+          <span class="brand-text">FUTURE<span class="text-lime">.AI</span></span>
+          <span class="status-indicator">
+            <span class="pulse-dot"></span>
+            SYS//ONLINE
+          </span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <span id="admin-user-display" class="admin-badge">Admin</span>
+        <button id="btn-refresh" class="btn btn-secondary btn-sm" title="Refresh Live Data">
+          &#x21bb; Refresh
+        </button>
+        <button id="btn-export-csv" class="btn btn-secondary btn-sm" title="Export registrations as CSV">
+          &#128229; Export CSV
+        </button>
+        <button id="btn-logout" class="btn btn-danger-outline btn-sm">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="dashboard-content">
+
+      <!-- Header & Title -->
+      <section class="page-header">
+        <div>
+          <h1 class="page-title">Registrations &amp; Payment Audit</h1>
+          <p class="page-subtitle">Verify participant bank transfers, approve workshop seats, and manage cohort capacity.</p>
+        </div>
+        <div class="header-actions">
+          <div class="live-clock" id="live-clock">--:--:--</div>
+        </div>
+      </section>
+
+      <!-- KPI Stat Metric Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="stat-total-orders">0</div>
+          <div class="stat-sub">Registrations submitted</div>
+        </div>
+
+        <div class="stat-card alert-card">
+          <div class="stat-label">Pending Verification</div>
+          <div class="stat-value text-amber" id="stat-pending-orders">0</div>
+          <div class="stat-sub">Needs bank check</div>
+        </div>
+
+        <div class="stat-card alert-card" style="border-color: rgba(234, 88, 12, 0.4);">
+          <div class="stat-label">Requires Review</div>
+          <div class="stat-value" style="color: #fb923c;" id="stat-review-orders">0</div>
+          <div class="stat-sub">AI flags / mismatches</div>
+        </div>
+
+        <div class="stat-card success-card">
+          <div class="stat-label">Approved Revenue</div>
+          <div class="stat-value text-lime" id="stat-approved-revenue">PKR 0</div>
+          <div class="stat-sub"><span id="stat-approved-count">0</span> seats confirmed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Available Seats</div>
+          <div class="stat-value" id="stat-available-seats">0</div>
+          <div class="stat-sub">Remaining capacity</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">7-Day Addon Take Rate</div>
+          <div class="stat-value" id="stat-upsell-rate">0%</div>
+          <div class="stat-sub"><span id="stat-upsell-count">0</span> addon buyers</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Captured Leads</div>
+          <div class="stat-value" id="stat-leads-count">0</div>
+          <div class="stat-sub">Early interest recorded</div>
+        </div>
+      </section>
+
+      <!-- Filter & Search Toolbar -->
+      <section class="toolbar-card">
+        <div class="toolbar-row">
+          <!-- Search input -->
+          <div class="search-box">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="filter-search" placeholder="Search by name, email, phone, or FAI-...">
+          </div>
+
+          <!-- Status segmented tabs -->
+          <div class="segmented-control" role="tablist">
+            <button class="seg-btn active" data-status="all">All</button>
+            <button class="seg-btn" data-status="pending_verification">Pending Audit</button>
+            <button class="seg-btn" data-status="requires_review">Needs Review</button>
+            <button class="seg-btn" data-status="approved">Approved</button>
+            <button class="seg-btn" data-status="rejected">Rejected</button>
+          </div>
+
+          <!-- Addon Filter -->
+          <div class="dropdown-filter">
+            <select id="filter-addon">
+              <option value="all">All Packages</option>
+              <option value="yes">With 7-Day Addon</option>
+              <option value="no">Workshop Only</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Registrations Data Table -->
+      <section class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Participant</th>
+                <th>WhatsApp / Phone</th>
+                <th>Package &amp; Addon</th>
+                <th>Amount</th>
+                <th>Receipt Proof</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-table-body">
+              <tr>
+                <td colspan="9" class="table-loading">Loading registration records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div class="pagination-bar">
+          <div class="pagination-info" id="pagination-info">Showing 0 of 0</div>
+          <div class="pagination-btns">
+            <button id="btn-page-prev" class="btn btn-secondary btn-sm" disabled>&larr; Prev</button>
+            <span id="pagination-current-page" class="page-indicator">1</span>
+            <button id="btn-page-next" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       RECEIPT LIGHTBOX / PREVIEW MODAL
+       ========================================================================= -->
+  <div id="receipt-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-ref-title">Payment Receipt Verification</h3>
+        <button id="btn-close-receipt-modal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt-preview-wrap">
+          <img id="receipt-modal-img" src="" alt="Payment screenshot proof">
+        </div>
+        <div class="receipt-meta-box" id="receipt-meta-details">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-btn-reject" class="btn btn-danger">Reject</button>
+        <button id="modal-btn-review" class="btn btn-secondary">Mark For Review</button>
+        <button id="modal-btn-approve" class="btn btn-success">Approve Seat</button>
+        <button id="modal-btn-whatsapp" class="btn btn-primary">Open WhatsApp Confirmation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# Future AI — Production Cloudflare Deployment Guide
+# Future AI — Cloudflare Worker Deployment Guide
 
-This guide provides complete instructions for deploying the **Future AI** Full-Stack Application to Cloudflare and connecting it with the backend verification engine.
+This guide details the production deployment for **Future AI** on Cloudflare Workers using the modern **Workers with Static Assets** architecture.
 
 ---
 
@@ -8,141 +8,130 @@ This guide provides complete instructions for deploying the **Future AI** Full-S
 
 ```
                       ┌────────────────────────────────────────┐
-                      │           Cloudflare Edge              │
-                      │  - Global CDN (Anycast Network)        │
-                      │  - Enterprise DDoS & WAF Protection    │
-                      │  - SSL/TLS Full (Strict) Encryption    │
+                      │        Cloudflare Edge Network         │
+                      │  - Global Anycast CDN                  │
+                      │  - SSL/TLS Full (Strict)               │
+                      │  - DDoS & Web Application Firewall     │
+                      └──────────────────┬─────────────────────┘
+                                         │
+                                         ▼
+                      ┌────────────────────────────────────────┐
+                      │     Cloudflare Worker: future-ai       │
+                      │                                        │
+                      │  [Static Assets: ./dist]               │
+                      │  ├── Landing Page (/)                  │
+                      │  ├── Registration (/programs/...)      │
+                      │  ├── Legal Pages (/privacy-policy...)  │
+                      │  └── Admin UI (/admin/)                │
+                      │                                        │
+                      │  [Edge API Engine: worker/index.js]    │
+                      │  ├── POST /api/register (Meezan/AI)    │
+                      │  ├── GET /api/registrations/verify/:id │
+                      │  ├── POST /api/leads                   │
+                      │  ├── GET /api/workshop/stats           │
+                      │  └── /api/admin/* (Command Center)     │
                       └──────────────────┬─────────────────────┘
                                          │
                  ┌───────────────────────┴───────────────────────┐
                  │                                               │
                  ▼                                               ▼
      ┌───────────────────────┐                       ┌───────────────────────┐
-     │   Cloudflare Pages    │                       │  Future AI Backend    │
-     │  Static Assets & Vite │                       │ Node.js Express Core  │
-     │   - HTML / CSS / JS   │                       │  - Gemini Vision AI   │
-     │   - Edge Caching      │                       │  - Meezan Verification│
-     │   - Multi-Page Routes │                       │  - SQLite Database    │
-     └───────────────────────┘                       │  - Admin Command Ctr  │
-                                                     └───────────────────────┘
+     │     Cloudflare D1     │                       │     Cloudflare R2     │
+     │      (SQL Database)   │                       │ (Receipt Screenshots) │
+     │  - Student Orders     │                       │  - Private Bank Slips │
+     │  - Verification Logs  │                       │  - SHA-256 Hash Store │
+     └───────────────────────┘                       └───────────────────────┘
 ```
 
 ---
 
-## 1. Frontend Deployment (Cloudflare Pages)
+## 1. Cloudflare Dashboard Settings
 
-### Step 1.1: Build Command & Settings
-- **Framework Preset**: `Vite`
+In your Cloudflare Dashboard under **Workers & Pages** &rarr; **future-ai** &rarr; **Settings** &rarr; **Builds**:
+
 - **Build command**: `npm run build`
-- **Build output directory**: `dist`
-- **Root directory**: `/` (project root)
-- **Node.js version**: `20.x` or higher (Set environment variable `NODE_VERSION=20.18.0`)
-
-### Step 1.2: Cloudflare Dashboard Setup
-1. Log into your [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Navigate to **Workers & Pages** &rarr; **Create Application** &rarr; **Pages** &rarr; **Connect to Git**.
-3. Select your repository: `Future Ai` (`fareedali-demo/Future-Ai` or your designated repo).
-4. Configure build settings:
-   - **Project Name**: `future-ai`
-   - **Production Branch**: `main`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-5. Click **Save and Deploy**.
-
-### Step 1.3: Custom Domain & Routing
-1. In Cloudflare Pages, go to **Custom Domains**.
-2. Add your primary apex or subdomain (e.g. `futureai.education` or `www.futureai.education`).
-3. Cloudflare will automatically provision SSL certificates.
+- **Deploy command**: `npx wrangler deploy`
+- **Root directory**: `/`
+- **Production branch**: `main`
 
 ---
 
-## 2. Backend Deployment Options
+## 2. Environment Variables & Secrets
 
-Since the backend uses Node.js v24 native SQLite (`node:sqlite`) and processes file uploads with SHA-256 hash detection, there are two production deployment architectures:
+### Set via Cloudflare Dashboard
+Go to **Workers & Pages** &rarr; **future-ai** &rarr; **Settings** &rarr; **Variables and Secrets**:
 
-### Option A: Standard Production Node Service (Recommended)
-Deploy `landing page Backend` to any persistent container or Linux host (e.g. Render, Railway, Fly.io, DigitalOcean, Hetzner, or AWS Lightsail) and proxy through Cloudflare:
+#### Environment Variables (Plain text):
+| Key | Default Value | Description |
+|---|---|---|
+| `ENVIRONMENT` | `production` | Deployment mode |
+| `WORKSHOP_BASE_PRICE` | `49` | Seat reservation fee in PKR |
+| `WORKSHOP_UPSELL_PRICE` | `4699` | 7-Day Software Suite fee in PKR |
+| `BANK_NAME` | `Meezan Bank Limited` | Authoritative receiving bank |
+| `BANK_ACCOUNT_TITLE` | `Future AI Labs (Pvt) Ltd` | Beneficiary account title |
+| `BANK_ACCOUNT_NUMBER` | `0214 0108 9765 21` | Meezan account number |
+| `BANK_IBAN` | `PK78MEZN0002140108976521` | Meezan IBAN |
+| `BANK_RAAST_ID` | `03088791910` | Raast instant ID |
+| `DEFAULT_ADMIN_EMAIL` | `admin@futureai.education` | Admin portal email |
+| `TOTAL_SEATS` | `100` | Workshop capacity |
 
-1. **Environment Variables**:
-   ```ini
-   PORT=5000
-   NODE_ENV=production
-   JWT_SECRET=<your-cryptographically-random-64-char-secret>
-   JWT_EXPIRES_IN=7d
-   CORS_ORIGIN=https://futureai.education,https://www.futureai.education
+#### Secrets (Encrypted):
+Click **Add secret** for:
+- `GEMINI_API_KEY`: Your Google AI Studio API key (enables real-time receipt OCR extraction).
+- `JWT_SECRET`: A secure random 64-character string (used to sign admin session tokens).
+- `DEFAULT_ADMIN_PASSWORD`: Your admin portal password (default: `FutureAI@2026!`).
 
-   # Default Admin Credentials
-   DEFAULT_ADMIN_EMAIL=admin@futureai.education
-   DEFAULT_ADMIN_PASSWORD=<your-secure-admin-password>
+---
 
-   # Meezan Bank Account Settings
-   BANK_NAME=Meezan Bank Limited
-   BANK_ACCOUNT_TITLE=Future AI Labs (Pvt) Ltd
-   BANK_ACCOUNT_NUMBER=0214 0108 9765 21
-   BANK_IBAN=PK78MEZN0002140108976521
-   BANK_RAAST_ID=03088791910
+## 3. Persistent Database & Receipt Storage (Optional Cloudflare Bindings)
 
-   # Gemini Vision API Key
-   GEMINI_API_KEY=<your-google-ai-studio-gemini-key>
-   GEMINI_MODEL=gemini-1.5-flash
-   ```
+The Worker is built with safe in-memory fallback. To enable persistent serverless storage on Cloudflare:
 
-2. **Run with PM2 in Production**:
+### 3.1 Cloudflare D1 SQL Database
+1. Run in your terminal:
    ```bash
-   cd "landing page Backend"
-   npm install --production
-   npm run seed
-   pm2 start src/server.js --name "future-ai-backend"
-   pm2 save
-   pm2 startup
+   npx wrangler d1 create future-ai-db
    ```
-
-3. **Cloudflare Reverse Proxy Route**:
-   In your Cloudflare dashboard for `futureai.education`:
-   - Point `api.futureai.education` to your server IP.
-   - Or configure Cloudflare Page Rules / Workers Route to route `/api/*` and `/uploads/*` to the backend.
-
-### Option B: Cloudflare Tunnel (Zero-Trust Local/Private Server)
-If hosting on your own server or private VM without exposing open ports:
-1. Install `cloudflared`:
+2. Wrangler will output a `database_id`.
+3. In `wrangler.toml`, add:
+   ```toml
+   [[d1_databases]]
+   binding = "DB"
+   database_name = "future-ai-db"
+   database_id = "<YOUR_D1_DATABASE_ID>"
+   ```
+4. Execute the schema migration:
    ```bash
-   cloudflared tunnel create future-ai-backend
+   npx wrangler d1 execute future-ai-db --file=schema.sql --remote
    ```
-2. In `~/.cloudflared/config.yml`:
-   ```yaml
-   tunnel: <TUNNEL_ID>
-   credentials-file: /root/.cloudflared/<TUNNEL_ID>.json
 
-   ingress:
-     - hostname: api.futureai.education
-       service: http://localhost:5000
-     - service: http_status:404
-   ```
-3. Run tunnel:
+### 3.2 Cloudflare R2 Private Screenshot Bucket
+1. Run in your terminal:
    ```bash
-   cloudflared tunnel run future-ai-backend
+   npx wrangler r2 bucket create future-ai-receipts
+   ```
+2. In `wrangler.toml`, add:
+   ```toml
+   [[r2_buckets]]
+   binding = "RECEIPTS_BUCKET"
+   bucket_name = "future-ai-receipts"
    ```
 
 ---
 
-## 3. Gemini Vision AI Setup
+## 4. Local Testing & Verification
 
-To activate instant OCR and fraud checks for uploaded Meezan Bank receipts:
-1. Visit [Google AI Studio](https://aistudio.google.com/).
-2. Create or select a project and generate a free API key.
-3. Add `GEMINI_API_KEY=your_key_here` to `landing page Backend/.env`.
-4. Restart the backend service. All subsequent bank transfer screenshots will be extracted and analyzed automatically!
+1. **Verify Production Frontend Build**:
+   ```bash
+   npm run build
+   ```
+   Generates `./dist` with all landing, checkout, legal, and admin pages.
 
----
+2. **Verify Wrangler Deployment Configuration (Dry Run)**:
+   ```bash
+   npx wrangler deploy --dry-run
+   ```
+   Validates bundle sizes, routing rules, and variable bindings without making changes.
 
-## 4. Admin Command Center Access
-
-- **URL**: `http://localhost:5000/admin` (or `https://api.futureai.education/admin`)
-- **Default Email**: `admin@futureai.education`
-- **Default Password**: `FutureAI@2026!`
-- **Features**:
-  - Live revenue and order metrics
-  - Needs Review / Requires Audit triage tab
-  - Side-by-side AI Vision forensics comparison
-  - One-click seat confirmation with WhatsApp dispatch template
-  - CSV export for admissions record-keeping
+3. **Deploy to Cloudflare via Git**:
+   Pushing to `main` automatically triggers Cloudflare to run `npm run build` and `npx wrangler deploy`!
