@@ -299,12 +299,12 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  background: rgba(240, 253, 206, 0.94);
-  border: 1px solid rgba(190, 245, 0, 0.55);
+  background: rgba(168, 245, 130, 0.94);
+  border: 1px solid rgba(190, 245, 0, 0.65);
   padding: 0.08em 0.48em 0.14em 0.48em;
   border-radius: 9999px;
   line-height: 1.05;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35), 0 0 24px rgba(190, 245, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35), 0 0 24px rgba(168, 245, 130, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* 2. Hero Subheading (Matching Reference Screenshot) */
@@ -319,13 +319,13 @@
   line-height: 1.5;
   text-align: center;
   letter-spacing: -0.015em;
-  background: rgba(240, 253, 206, 0.93);
-  border: 1px solid rgba(190, 245, 0, 0.45);
+  background: rgba(168, 245, 130, 0.93);
+  border: 1px solid rgba(190, 245, 0, 0.6);
   border-radius: 18px;
   padding: 0.75rem 1.75rem;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(190, 245, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(168, 245, 130, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .hero-impact-subtitle .hero-lime-text {
@@ -387,10 +387,10 @@
   border-radius: 9999px;
   padding: 1.05rem 2rem;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
-  background: rgba(244, 253, 218, 0.95);
-  border: 1px solid rgba(190, 245, 0, 0.55);
+  background: rgba(168, 245, 130, 0.95);
+  border: 1px solid rgba(190, 245, 0, 0.7);
   color: #000000;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 18px rgba(190, 245, 0, 0.16);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 20px rgba(168, 245, 130, 0.24);
 }
 
 .hero-cta-buttons .hero-secondary-cta .btn-icon {
@@ -400,10 +400,10 @@
 .hero-cta-buttons .hero-secondary-cta:hover,
 .hero-cta-buttons .hero-secondary-cta:active,
 .hero-cta-buttons .hero-secondary-cta:focus-visible {
-  background: #FFFFFF;
+  background: #BEF79C;
   border-color: var(--color-primary);
   color: #000000;
-  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.3), 0 0 24px rgba(190, 245, 0, 0.35);
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.3), 0 0 26px rgba(168, 245, 130, 0.42);
   transform: translateY(-2px);
 }
 
@@ -418,8 +418,8 @@
   font-size: clamp(0.7rem, 0.95vw, 0.775rem);
   font-weight: 600;
   color: #000000;
-  background: rgba(236, 252, 188, 0.92);
-  border: 1px solid rgba(190, 245, 0, 0.45);
+  background: rgba(168, 245, 130, 0.93);
+  border: 1px solid rgba(190, 245, 0, 0.6);
   border-radius: 9999px;
   padding: 0.45rem 1.15rem;
   margin: 0 auto 1.5rem auto;
@@ -435,15 +435,15 @@
   justify-content: center;
   margin-top: 0;
   max-width: 100%;
-  background: rgba(236, 252, 188, 0.92);
-  border: 1px solid rgba(190, 245, 0, 0.45);
+  background: rgba(168, 245, 130, 0.93);
+  border: 1px solid rgba(190, 245, 0, 0.6);
   border-radius: 9999px;
   padding: 0.4rem 1.15rem 0.4rem 0.45rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
 }
 
 .hero-center-content .avatar-stack img {
-  border-color: rgba(236, 252, 188, 0.98);
+  border-color: rgba(168, 245, 130, 0.98);
 }
 
 .hero-center-content .proof-text,
