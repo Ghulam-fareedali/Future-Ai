@@ -185,7 +185,7 @@
             </div>
 
             <!-- Next Button (Large Full-Width Pill CTA) -->
-            <button type="submit" id="reg-next-btn" class="btn-next-cta" aria-label="Proceed to Next Step">
+            <button type="submit" id="reg-next-btn" class="btn-next-cta btn-cta-shine" aria-label="Proceed to Next Step">
               <span class="btn-cta-text">Next &rarr;</span>
               <div class="btn-spinner" aria-label="Loading"></div>
             </button>
@@ -426,10 +426,16 @@
                   <div id="preview-file-size" class="preview-file-size">1.2 MB</div>
                 </div>
               </div>
-              <button type="button" id="btn-remove-proof" class="btn-remove-preview"
-                aria-label="Remove uploaded screenshot">
-                Remove ✕
-              </button>
+              <div class="preview-actions">
+                <button type="button" id="btn-replace-proof" class="btn-replace-preview"
+                  aria-label="Replace uploaded screenshot">
+                  Replace
+                </button>
+                <button type="button" id="btn-remove-proof" class="btn-remove-preview"
+                  aria-label="Remove uploaded screenshot">
+                  Remove ✕
+                </button>
+              </div>
             </div>
 
             <div id="upload-error-msg" class="upload-error-text">
@@ -453,14 +459,14 @@
           </div>
 
           <!-- 5. Complete Registration CTA Button -->
-          <button type="button" id="btn-complete-registration" class="btn-complete-registration"
+          <button type="button" id="btn-complete-registration" class="btn-complete-registration btn-cta-shine"
             aria-label="Complete Registration">
             <span class="btn-cta-text">Complete Registration &rarr;</span>
             <div class="btn-spinner" aria-label="Loading"></div>
           </button>
 
           <div class="card-legal-disclaimer" style="margin-top: 1.25rem;">
-            Verified 256-Bit SSL Transfer • 100% Satisfaction &amp; Money-Back Guarantee
+            Encrypted HTTPS Submission • <a href="#" data-open-policy="refund">100% Satisfaction &amp; Money-Back Guarantee</a>
           </div>
 
           <!-- Status Lookup Trigger -->
@@ -531,7 +537,7 @@
   </main>
 
   <!-- Policy Modals Overlay (Terms, Privacy & Refund Policy) -->
-  <div id="policy-modal" class="policy-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div id="policy-modal" class="policy-modal-overlay" aria-hidden="true" aria-labelledby="policy-modal-title" role="dialog" aria-modal="true">
     <div class="policy-modal-card">
       <div class="policy-modal-header">
         <h3 id="policy-modal-title">Terms &amp; Conditions</h3>
@@ -547,10 +553,10 @@
   </div>
 
   <!-- Registration Status Lookup Modal -->
-  <div id="status-lookup-modal" class="status-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div id="status-lookup-modal" class="status-modal-overlay" aria-hidden="true" aria-labelledby="status-modal-title" role="dialog" aria-modal="true">
     <div class="status-modal-card">
       <div class="status-modal-header">
-        <div class="status-modal-title">
+        <div id="status-modal-title" class="status-modal-title">
           <i data-lucide="search" style="width: 18px; height: 18px; color: #B8F010;"></i>
           Check <span>Registration Status</span>
         </div>

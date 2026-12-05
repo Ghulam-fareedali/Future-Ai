@@ -357,14 +357,12 @@
 }
 
 .hero-main-cta {
-  background: var(--color-primary);
   color: #080C06;
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
   padding: 1.05rem 2.25rem;
   border-radius: 9999px;
-  box-shadow: 0 0 35px rgba(190, 245, 0, 0.45);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
@@ -372,10 +370,8 @@
 }
 
 .hero-main-cta:hover {
-  background: #c8fa10;
   color: #000000;
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 50px rgba(190, 245, 0, 0.65);
 }
 
 .hero-cta-buttons .hero-secondary-cta {
@@ -1250,13 +1246,11 @@
 }
 
 .future-cta-btn {
-  background: var(--color-primary, #BEF500);
   color: #090D09;
   font-weight: 800;
   padding: 1.1rem 2.5rem;
   border-radius: 9999px;
   font-size: 1.05rem;
-  box-shadow: 0 0 25px rgba(188, 239, 18, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: inline-flex;
   align-items: center;
@@ -1279,7 +1273,6 @@
 
 .future-cta-btn:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 35px rgba(188, 239, 18, 0.6);
   color: #090D09;
 }
 
@@ -1662,14 +1655,12 @@
 }
 
 .agenda-cta-btn {
-  background: #BEF500;
   color: #080C06;
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
   padding: 1.05rem 2.5rem;
   border-radius: 9999px;
-  box-shadow: 0 0 35px rgba(190, 245, 0, 0.45);
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -1677,10 +1668,8 @@
 }
 
 .agenda-cta-btn:hover {
-  background: #c8fa10;
   color: #000000;
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 50px rgba(190, 245, 0, 0.65);
 }
 
 .agenda-cta-subtext {

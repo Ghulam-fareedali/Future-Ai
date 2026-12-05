@@ -65,6 +65,7 @@ export function initRegistrationForm() {
   const previewFileName = document.getElementById('preview-file-name');
   const previewFileSize = document.getElementById('preview-file-size');
   const btnRemoveProof = document.getElementById('btn-remove-proof');
+  const btnReplaceProof = document.getElementById('btn-replace-proof');
   const uploadErrorMsg = document.getElementById('upload-error-msg');
 
   // --- Step 2 Complete Registration CTA & Processing Box ---
@@ -100,6 +101,8 @@ export function initRegistrationForm() {
   let currentStep = 1;
   let currentUploadedFile = null;
   let currentUploadedDataUrl = null;
+  let isAdvancingStep = false;
+  let isSubmitting = false;
 
   const basePrice = parseInt(WORKSHOP_CONFIG.pricing.discountedPrice, 10) || 49;
   const upsellPrice = WORKSHOP_CONFIG.upsell ? WORKSHOP_CONFIG.upsell.price : 450;
@@ -233,6 +236,11 @@ export function initRegistrationForm() {
     if (emailInput) emailInput.disabled = false;
     if (phoneInput) phoneInput.disabled = false;
     if (countrySelect) countrySelect.disabled = false;
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      nextBtn.classList.remove('is-loading');
+    }
+    isAdvancingStep = false;
 
     scrollCardTop();
   }
@@ -293,6 +301,7 @@ export function initRegistrationForm() {
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isAdvancingStep) return;
 
       let hasErrors = false;
       let firstInvalidInput = null;
@@ -348,8 +357,12 @@ export function initRegistrationForm() {
         return;
       }
 
-      // Button loading state
-      if (nextBtn) nextBtn.classList.add('is-loading');
+      // Button loading state & duplicate click lock
+      isAdvancingStep = true;
+      if (nextBtn) {
+        nextBtn.classList.add('is-loading');
+        nextBtn.disabled = true;
+      }
       if (nameInput) nameInput.disabled = true;
       if (emailInput) emailInput.disabled = true;
       if (phoneInput) phoneInput.disabled = true;
@@ -378,7 +391,11 @@ export function initRegistrationForm() {
       // Small realistic pause before transitioning
       await new Promise(res => setTimeout(res, 350));
 
-      if (nextBtn) nextBtn.classList.remove('is-loading');
+      if (nextBtn) {
+        nextBtn.classList.remove('is-loading');
+        nextBtn.disabled = false;
+      }
+      isAdvancingStep = false;
       goToStep2(registrationData);
     });
   }
@@ -490,14 +507,21 @@ export function initRegistrationForm() {
           document.body.removeChild(tempInput);
         }
 
-        // Visual feedback
-        const originalContent = btn.innerHTML;
+        // Visual feedback (guard rapid clicks so original markup isn't lost)
+        if (!btn.dataset.originalHtml) {
+          btn.dataset.originalHtml = btn.innerHTML;
+        }
+        if (btn._copyTimer) {
+          clearTimeout(btn._copyTimer);
+        }
+
         btn.classList.add('copied');
         btn.innerHTML = `<span>Copied! ✓</span>`;
 
-        setTimeout(() => {
+        btn._copyTimer = setTimeout(() => {
           btn.classList.remove('copied');
-          btn.innerHTML = originalContent;
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn._copyTimer = null;
         }, 2000);
 
       } catch (err) {
@@ -528,6 +552,7 @@ export function initRegistrationForm() {
         uploadErrorMsg.textContent = 'Invalid file type. Please upload a JPG, PNG, or WEBP screenshot.';
         uploadErrorMsg.classList.add('active');
       }
+      if (uploadDropZone) uploadDropZone.classList.add('has-error');
       return;
     }
 
@@ -538,12 +563,16 @@ export function initRegistrationForm() {
         uploadErrorMsg.textContent = 'File exceeds 5MB size limit. Please upload a smaller screenshot.';
         uploadErrorMsg.classList.add('active');
       }
+      if (uploadDropZone) uploadDropZone.classList.add('has-error');
       return;
     }
 
-    // Clear error
+    // Clear errors
     if (uploadErrorMsg) {
       uploadErrorMsg.classList.remove('active');
+    }
+    if (uploadDropZone) {
+      uploadDropZone.classList.remove('has-error');
     }
 
     currentUploadedFile = file;
@@ -568,13 +597,19 @@ export function initRegistrationForm() {
     if (paymentProofInput) paymentProofInput.value = '';
     if (previewImgThumb) previewImgThumb.src = '';
     if (uploadPreviewBox) uploadPreviewBox.classList.remove('active');
-    if (uploadDropZone) uploadDropZone.style.display = 'flex';
+    if (uploadErrorMsg) uploadErrorMsg.classList.remove('active');
+    if (uploadDropZone) {
+      uploadDropZone.classList.remove('has-error');
+      uploadDropZone.style.display = 'block';
+    }
   }
 
   if (uploadDropZone && paymentProofInput) {
-    // Click drop zone to browse
-    uploadDropZone.addEventListener('click', () => {
-      paymentProofInput.click();
+    // Click drop zone to browse (avoid double-opening when native file input itself receives the click)
+    uploadDropZone.addEventListener('click', (e) => {
+      if (e.target !== paymentProofInput) {
+        paymentProofInput.click();
+      }
     });
 
     uploadDropZone.addEventListener('keydown', (e) => {
@@ -619,9 +654,18 @@ export function initRegistrationForm() {
     });
   }
 
+  if (btnReplaceProof && paymentProofInput) {
+    btnReplaceProof.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+      paymentProofInput.click();
+    });
+  }
+
   if (btnRemoveProof) {
     btnRemoveProof.addEventListener('click', (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       resetFileUpload();
     });
   }
@@ -649,9 +693,22 @@ export function initRegistrationForm() {
     if (processingStageSubtext) processingStageSubtext.textContent = stage.subtext;
   }
 
+  function setSubmittingState(loading) {
+    isSubmitting = loading;
+    if (btnCompleteRegistration) {
+      btnCompleteRegistration.classList.toggle('is-loading', loading);
+      btnCompleteRegistration.disabled = loading;
+    }
+    if (btnReplaceProof) btnReplaceProof.disabled = loading;
+    if (btnRemoveProof) btnRemoveProof.disabled = loading;
+    if (btnChangeDetails) btnChangeDetails.disabled = loading;
+    if (upsellCheckbox) upsellCheckbox.disabled = loading;
+  }
+
   if (btnCompleteRegistration) {
     btnCompleteRegistration.addEventListener('click', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
 
       // Guard: Require uploaded payment proof
       if (!currentUploadedFile) {
@@ -669,18 +726,26 @@ export function initRegistrationForm() {
       if (uploadDropZone) {
         uploadDropZone.classList.remove('has-error');
       }
+      if (uploadErrorMsg) {
+        uploadErrorMsg.classList.remove('active');
+      }
 
-      // Enter loading state & show stage 1
-      btnCompleteRegistration.classList.add('is-loading');
-      btnCompleteRegistration.disabled = true;
+      // Enter loading state & show stage 1 (locks controls to prevent duplicate submissions)
+      setSubmittingState(true);
       setUploadStage(0);
 
-      const savedStr = localStorage.getItem('future_ai_registration');
-      const baseData = savedStr ? JSON.parse(savedStr) : {
-        fullName: nameInput ? nameInput.value : '',
-        email: emailInput ? emailInput.value : '',
-        normalizedPhone: phoneInput ? phoneInput.value : ''
-      };
+      let baseData = null;
+      try {
+        const savedStr = localStorage.getItem('future_ai_registration');
+        if (savedStr) baseData = JSON.parse(savedStr);
+      } catch (ignore) {}
+      if (!baseData) {
+        baseData = {
+          fullName: nameInput ? nameInput.value : '',
+          email: emailInput ? emailInput.value : '',
+          normalizedPhone: phoneInput ? phoneInput.value : ''
+        };
+      }
 
       const isUpsellSelected = upsellCheckbox ? upsellCheckbox.checked : false;
       const totalPayable = isUpsellSelected ? (basePrice + upsellPrice) : basePrice;
@@ -721,7 +786,6 @@ export function initRegistrationForm() {
       // Backend registration submission with actual screenshot file
       const apiUrl = window.__API_PAYMENT_SUBMIT_URL__ || '/api/register';
       let serverReferenceId = refCode;
-      let submissionSuccess = true;
 
       try {
         const formData = new FormData();
@@ -756,7 +820,6 @@ export function initRegistrationForm() {
             } catch (ignore) {}
           }
         } else {
-          submissionSuccess = false;
           const errData = await response.json().catch(() => ({}));
           console.warn('Backend returned non-200 status:', errData);
           if (uploadErrorMsg) {
@@ -764,8 +827,7 @@ export function initRegistrationForm() {
             uploadErrorMsg.classList.add('active');
           }
           if (uploadProcessingBox) uploadProcessingBox.classList.add('hidden');
-          btnCompleteRegistration.classList.remove('is-loading');
-          btnCompleteRegistration.disabled = false;
+          setSubmittingState(false);
           return;
         }
       } catch (postErr) {
@@ -778,8 +840,7 @@ export function initRegistrationForm() {
       await new Promise(res => setTimeout(res, 500));
 
       if (uploadProcessingBox) uploadProcessingBox.classList.add('hidden');
-      btnCompleteRegistration.classList.remove('is-loading');
-      btnCompleteRegistration.disabled = false;
+      setSubmittingState(false);
 
       // Transition to Step 4 Confirmation
       currentStep = 4;
@@ -797,12 +858,33 @@ export function initRegistrationForm() {
   }
 
   // ---------------------------------------------------------------------------
-  // 11. Registration Status Lookup Modal Handler
+  // 11. Modal Focus Trap & Registration Status Lookup Modal Handler
   // ---------------------------------------------------------------------------
+  let lastFocusedTrigger = null;
+
+  function trapFocus(containerEl, e) {
+    if (e.key !== 'Tab' || !containerEl) return;
+    const focusables = Array.from(
+      containerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function openStatusModal() {
     if (!statusLookupModal) return;
+    lastFocusedTrigger = document.activeElement;
     statusLookupModal.classList.add('active');
     statusLookupModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
     if (statusQueryInput) {
       statusQueryInput.value = '';
       setTimeout(() => statusQueryInput.focus(), 100);
@@ -815,6 +897,13 @@ export function initRegistrationForm() {
     if (!statusLookupModal) return;
     statusLookupModal.classList.remove('active');
     statusLookupModal.setAttribute('aria-hidden', 'true');
+    if (!policyModal || !policyModal.classList.contains('is-open')) {
+      document.body.style.overflow = '';
+    }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
   if (btnOpenStatusLookup) {
@@ -983,19 +1072,33 @@ export function initRegistrationForm() {
 
   function openPolicyModal(type) {
     if (!policyModal) return;
+    lastFocusedTrigger = document.activeElement;
     const item = policyContent[type] || policyContent.terms;
     if (policyTitle) policyTitle.textContent = item.title;
-    if (policyBody) policyBody.innerHTML = item.html;
+    if (policyBody) {
+      policyBody.innerHTML = item.html;
+      policyBody.scrollTop = 0;
+    }
     policyModal.classList.add('is-open');
     policyModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    const closeBtn = policyModal.querySelector('.policy-close-btn');
+    if (closeBtn) {
+      setTimeout(() => closeBtn.focus(), 50);
+    }
   }
 
   function closePolicyModal() {
     if (!policyModal) return;
     policyModal.classList.remove('is-open');
     policyModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (!statusLookupModal || !statusLookupModal.classList.contains('active')) {
+      document.body.style.overflow = '';
+    }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
   document.querySelectorAll('[data-open-policy]').forEach(btn => {
@@ -1022,8 +1125,21 @@ export function initRegistrationForm() {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && policyModal && policyModal.classList.contains('is-open')) {
-      closePolicyModal();
+    if (policyModal && policyModal.classList.contains('is-open')) {
+      if (e.key === 'Escape') {
+        closePolicyModal();
+      } else {
+        trapFocus(policyModal, e);
+      }
+      return;
+    }
+
+    if (statusLookupModal && statusLookupModal.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        closeStatusModal();
+      } else {
+        trapFocus(statusLookupModal, e);
+      }
     }
   });
 }
